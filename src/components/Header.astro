@@ -1,0 +1,60 @@
+---
+import { type Lang, routes, useTranslations } from "../i18n/ui";
+
+interface Props {
+  lang: Lang;
+  altHref: string;
+}
+const { lang, altHref } = Astro.props;
+const t = useTranslations(lang);
+const path = Astro.url.pathname;
+
+const links = [
+  { href: routes.projects[lang], label: t("nav.projects") },
+  { href: routes.notes[lang], label: t("nav.notes") },
+  { href: routes.background[lang], label: t("nav.background") },
+  { href: routes.cv[lang], label: t("nav.cv") },
+  { href: routes.contact[lang], label: t("nav.contact") },
+];
+// Le lien de la section en cours est marqué (aria-current)
+const isCurrent = (href: string) => path.startsWith(href);
+---
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href={routes.home[lang]}>Yoann Lehong Cheffson</a>
+    <nav aria-label={t("nav.menu")}>
+      <ul class="nav-list">
+        {
+          links.map((l) => (
+            <li>
+              <a href={l.href} aria-current={isCurrent(l.href) ? "page" : undefined}>
+                {l.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+    <div class="header-tools">
+      <a class="tool-btn" href={altHref} hreflang={lang === "fr" ? "en" : "fr"} lang={lang === "fr" ? "en" : "fr"}>
+        {t("lang.label")}<span class="sr-only"> · {t("lang.switch")}</span>
+      </a>
+      <button class="tool-btn" type="button" id="theme-toggle" aria-label={t("theme.toggle")}>
+        <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.5"></circle><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"></path></svg>
+        <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"></path></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<script>
+  // Bouton clair / sombre : mémorise le choix dans le navigateur
+  const button = document.getElementById("theme-toggle");
+  button?.addEventListener("click", () => {
+    const root = document.documentElement;
+    const next = root.dataset.theme === "dark" ? "light" : "dark";
+    root.dataset.theme = next;
+    localStorage.setItem("theme", next);
+  });
+</script>

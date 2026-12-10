@@ -1,0 +1,82 @@
+---
+import Base from "../layouts/Base.astro";
+import { type Lang, routes, useTranslations } from "../i18n/ui";
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const other: Lang = lang === "fr" ? "en" : "fr";
+const fr = lang === "fr";
+
+// Formations, de la plus récente à la plus ancienne
+const education = fr
+  ? [
+      { date: "Janv. → mai 2027", title: "Semestre international", place: "Asia Pacific University, Kuala Lumpur (Malaisie)", text: "Mobilité de l'EFREI. Disponible pour des entretiens en visio." },
+      { date: "Depuis sept. 2026", title: "Cycle ingénieur (ING1)", place: "EFREI Paris", text: "Filière Big Data & Machine Learning visée, en alternance à partir de septembre 2027." },
+      { date: "2024 → 2025", title: "Année d'échange en informatique", place: "Université du Québec à Chicoutimi (Canada)", text: "Dernière année de BUT effectuée en échange universitaire." },
+      { date: "2022 → 2025", title: "BUT Informatique", place: "IUT de Montreuil", text: "Programmation, bases de données, développement, projets en équipe." },
+    ]
+  : [
+      { date: "Jan → May 2027", title: "International semester", place: "Asia Pacific University, Kuala Lumpur (Malaysia)", text: "EFREI exchange programme. Available for video interviews." },
+      { date: "Since Sept 2026", title: "Engineering degree, 1st year", place: "EFREI Paris", text: "Aiming for the Big Data & Machine Learning track, as an apprentice from September 2027." },
+      { date: "2024 → 2025", title: "Computer science exchange year", place: "Université du Québec à Chicoutimi (Canada)", text: "Final year of my undergraduate degree, spent on a university exchange." },
+      { date: "2022 → 2025", title: "Undergraduate degree in computer science (BUT)", place: "IUT de Montreuil", text: "Programming, databases, software development, team projects." },
+    ];
+
+// Compétences regroupées. « learning » = en cours d'apprentissage.
+const skills = [
+  { group: fr ? "Langages" : "Languages", items: ["Python", "SQL"] },
+  { group: "Data", items: ["DuckDB", "dbt", "Prefect", "pandas", "Parquet", fr ? "Contrôles qualité" : "Data quality checks", "API REST"] },
+  { group: fr ? "Outils" : "Tools", items: ["Git & GitHub", "GitHub Actions", "pytest", "Docker", "Docker Compose", "Streamlit", "LaTeX"] },
+  { group: "Machine Learning", items: ["scikit-learn", "LightGBM", "SHAP", "MLflow", "FastAPI"], learning: ["LightGBM", "SHAP", "MLflow", "FastAPI"] },
+];
+const learningLabel = fr ? "en cours d'apprentissage" : "currently learning";
+---
+
+<Base lang={lang} title={t("bg.title")} altHref={routes.background[other]}>
+  <div class="container page">
+    <header class="page-head">
+      <h1>{t("bg.title")}</h1>
+    </header>
+
+    <section aria-labelledby="education">
+      <h2 id="education">{t("bg.education")}</h2>
+      <ol class="timeline">
+        {
+          education.map((e) => (
+            <li>
+              <p class="timeline-date">{e.date}</p>
+              <h3>{e.title}</h3>
+              <p class="timeline-place">{e.place}</p>
+              <p>{e.text}</p>
+            </li>
+          ))
+        }
+      </ol>
+    </section>
+
+    <section aria-labelledby="skills">
+      <h2 id="skills">{t("bg.skills")}</h2>
+      <div class="skills-grid">
+        {
+          skills.map((s) => (
+            <div class="card skill-card">
+              <h3>{s.group}</h3>
+              <ul class="tags">
+                {s.items.map((i) => (
+                  <li class:list={{ "tag-learning": s.learning?.includes(i) }}>
+                    {i}
+                    {s.learning?.includes(i) && <span class="sr-only"> ({learningLabel})</span>}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))
+        }
+      </div>
+      <p class="legend"><span class="legend-swatch" aria-hidden="true"></span> {fr ? "Pointillés : en cours d'apprentissage dans le projet de scoring de crédit." : "Dashed: currently learning in the credit scoring project."}</p>
+    </section>
+  </div>
+</Base>

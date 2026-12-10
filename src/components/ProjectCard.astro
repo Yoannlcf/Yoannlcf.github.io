@@ -1,0 +1,47 @@
+---
+import { Image } from "astro:assets";
+import type { CollectionEntry } from "astro:content";
+import { type Lang, projectPath, useTranslations } from "../i18n/ui";
+import { slugOf } from "../content-helpers";
+import StatusBadge from "./StatusBadge.astro";
+
+interface Props {
+  project: CollectionEntry<"projects">;
+  lang: Lang;
+  headingLevel?: 2 | 3;
+}
+const { project, lang, headingLevel = 3 } = Astro.props;
+const t = useTranslations(lang);
+const { title, summary, status, stack, results, cover, coverAlt } = project.data;
+const href = projectPath(lang, slugOf(project.id));
+const Heading = `h${headingLevel}` as "h2" | "h3";
+---
+
+<article class="card project-card">
+  {
+    cover && (
+      <Image src={cover} alt={coverAlt ?? ""} widths={[480, 800]} sizes="(max-width: 760px) 100vw, 520px" class="card-cover" />
+    )
+  }
+  <div class="card-body">
+    <div class="card-meta"><StatusBadge status={status} lang={lang} /></div>
+    <Heading class="card-title">
+      <a href={href} class="card-link">{title}</a>
+    </Heading>
+    <p>{summary}</p>
+    <dl class="mini-results">
+      {
+        results.slice(0, 2).map((r) => (
+          <div>
+            <dt>{r.label}</dt>
+            <dd>{r.value}</dd>
+          </div>
+        ))
+      }
+    </dl>
+    <ul class="tags" aria-label={t("project.stack")}>
+      {stack.slice(0, 6).map((s) => <li>{s}</li>)}
+    </ul>
+    <span class="card-more" aria-hidden="true">{t("project.readMore")} →</span>
+  </div>
+</article>

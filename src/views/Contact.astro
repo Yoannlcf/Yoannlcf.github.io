@@ -1,0 +1,36 @@
+---
+import Base from "../layouts/Base.astro";
+import { SITE } from "../consts";
+import { type Lang, routes, useTranslations } from "../i18n/ui";
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const other: Lang = lang === "fr" ? "en" : "fr";
+---
+
+<Base lang={lang} title={t("contact.title")} description={t("contact.intro")} altHref={routes.contact[other]}>
+  <div class="container page narrow">
+    <header class="page-head">
+      <h1>{t("contact.title")}</h1>
+      <p class="lead">{t("contact.intro")}</p>
+    </header>
+    <ul class="contact-list">
+      <li class="card">
+        <span class="contact-label">{t("contact.email")}</span>
+        <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
+      </li>
+      <li class="card">
+        <span class="contact-label">{t("contact.linkedin")}</span>
+        <a href={SITE.linkedin} rel="me">linkedin.com/in/yoann-lehong-cheffson</a>
+      </li>
+      <li class="card">
+        <span class="contact-label">{t("contact.github")}</span>
+        <a href={SITE.github} rel="me">github.com/{SITE.githubUser}</a>
+      </li>
+    </ul>
+    <p class="note-meta">{t("contact.availability")}</p>
+  </div>
+</Base>

@@ -1,0 +1,12 @@
+---
+import { type Lang, useTranslations } from "../i18n/ui";
+
+interface Props {
+  status: "done" | "wip";
+  lang: Lang;
+}
+const { status, lang } = Astro.props;
+const t = useTranslations(lang);
+---
+
+<span class:list={["badge", `badge-${status}`]}>{t(status === "done" ? "status.done" : "status.wip")}</span>

@@ -1,0 +1,11 @@
+# Généré par Astro
+dist/
+.astro/
+
+# Dépendances
+node_modules/
+
+# Divers
+.DS_Store
+*.log
+.env

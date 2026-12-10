@@ -1,0 +1,35 @@
+---
+import Base from "../layouts/Base.astro";
+import { SITE } from "../consts";
+import { type Lang, routes, useTranslations } from "../i18n/ui";
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const other: Lang = lang === "fr" ? "en" : "fr";
+---
+
+<Base lang={lang} title={t("cv.title")} altHref={routes.cv[other]}>
+  <div class="container page narrow">
+    <header class="page-head">
+      <h1>{t("cv.title")}</h1>
+    </header>
+    {
+      SITE.cvAvailable ? (
+        <a class="btn btn-primary" href={SITE.cvPath} download>
+          {t("cv.download")}
+        </a>
+      ) : (
+        <>
+          <p class="lead">{t("cv.soon")}</p>
+          <div class="actions">
+            <a class="btn btn-primary" href={SITE.linkedin} rel="me">LinkedIn</a>
+            <a class="btn" href={routes.background[lang]}>{t("nav.background")}</a>
+          </div>
+        </>
+      )
+    }
+  </div>
+</Base>

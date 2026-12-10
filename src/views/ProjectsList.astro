@@ -1,0 +1,26 @@
+---
+import Base from "../layouts/Base.astro";
+import ProjectCard from "../components/ProjectCard.astro";
+import { type Lang, routes, useTranslations } from "../i18n/ui";
+import { getProjects } from "../content-helpers";
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const other: Lang = lang === "fr" ? "en" : "fr";
+const projects = await getProjects(lang);
+---
+
+<Base lang={lang} title={t("projects.title")} description={t("projects.intro")} altHref={routes.projects[other]}>
+  <div class="container page">
+    <header class="page-head">
+      <h1>{t("projects.title")}</h1>
+      <p class="lead">{t("projects.intro")}</p>
+    </header>
+    <div class="grid-2">
+      {projects.map((p) => <ProjectCard project={p} lang={lang} headingLevel={2} />)}
+    </div>
+  </div>
+</Base>

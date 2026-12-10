@@ -1,0 +1,22 @@
+---
+// Schéma d'architecture généré à partir du champ `architecture` du Markdown :
+// une suite d'étapes reliées par des flèches. HTML et CSS seulement,
+// donc lisible par un lecteur d'écran et sans JavaScript.
+interface Props {
+  steps: { step: string; tool: string }[];
+  label: string;
+}
+const { steps, label } = Astro.props;
+---
+
+<ol class="architecture" aria-label={label}>
+  {
+    steps.map((s, i) => (
+      <li class="arch-step">
+        <span class="arch-index" aria-hidden="true">{i + 1}</span>
+        <span class="arch-name">{s.step}</span>
+        <span class="arch-tool">{s.tool}</span>
+      </li>
+    ))
+  }
+</ol>

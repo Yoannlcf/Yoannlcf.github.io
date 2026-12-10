@@ -1,0 +1,80 @@
+---
+// Gabarit commun à toutes les pages : balises <head> (SEO, Open Graph),
+// en-tête, contenu de la page (<slot />) et pied de page.
+import "../styles/global.css";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import { SITE } from "../consts";
+import { type Lang, useTranslations } from "../i18n/ui";
+
+interface Props {
+  lang: Lang;
+  title?: string; // titre de la page (le nom est ajouté automatiquement)
+  description?: string;
+  altHref: string; // la même page dans l'autre langue
+  ogType?: "website" | "article";
+  image?: string; // image de partage, chemin dans public/
+}
+
+const { lang, title, description, altHref, ogType = "website", image = "/og-image.png" } = Astro.props;
+const t = useTranslations(lang);
+
+const fullTitle = title ? `${title} · ${SITE.name}` : `${SITE.name} · Data Engineer`;
+const desc = description ?? t("site.description");
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const altUrl = new URL(altHref, Astro.site);
+const imageUrl = new URL(image, Astro.site);
+const frUrl = lang === "fr" ? canonical : altUrl;
+const enUrl = lang === "en" ? canonical : altUrl;
+---
+
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={desc} />
+    <meta name="author" content={SITE.name} />
+    <link rel="canonical" href={canonical} />
+    <link rel="alternate" hreflang="fr" href={frUrl} />
+    <link rel="alternate" hreflang="en" href={enUrl} />
+    <link rel="alternate" hreflang="x-default" href={frUrl} />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+
+    <!-- Favicon -->
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0b1220" media="(prefers-color-scheme: dark)" />
+
+    <!-- Open Graph (aperçu sur LinkedIn, Slack, etc.) -->
+    <meta property="og:type" content={ogType} />
+    <meta property="og:site_name" content={SITE.name} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={desc} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={imageUrl} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:locale" content={lang === "fr" ? "fr_FR" : "en_US"} />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <!-- Applique le thème clair/sombre avant l'affichage, pour éviter un flash -->
+    <script is:inline>
+      (() => {
+        const saved = localStorage.getItem("theme");
+        const dark = saved ? saved === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+        document.documentElement.dataset.theme = dark ? "dark" : "light";
+      })();
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main">{t("nav.skip")}</a>
+    <Header lang={lang} altHref={altHref} />
+    <main id="main" tabindex="-1">
+      <slot />
+    </main>
+    <Footer lang={lang} />
+  </body>
+</html>

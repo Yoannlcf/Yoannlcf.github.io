@@ -1,0 +1,35 @@
+---
+import { render, type CollectionEntry } from "astro:content";
+import Base from "../layouts/Base.astro";
+import { type Lang, routes, notePath, formatDate, useTranslations } from "../i18n/ui";
+import { slugOf, readingTime } from "../content-helpers";
+
+interface Props {
+  note: CollectionEntry<"notes">;
+  lang: Lang;
+  hasTranslation: boolean;
+}
+const { note, lang, hasTranslation } = Astro.props;
+const t = useTranslations(lang);
+const other: Lang = lang === "fr" ? "en" : "fr";
+const { Content } = await render(note);
+const altHref = hasTranslation ? notePath(other, slugOf(note.id)) : routes.notes[other];
+---
+
+<Base lang={lang} title={note.data.title} description={note.data.description} altHref={altHref} ogType="article">
+  <article class="container page narrow">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href={routes.notes[lang]}>← {t("notes.back")}</a>
+    </nav>
+    <header class="page-head">
+      <h1>{note.data.title}</h1>
+      <p class="note-meta">
+        <time datetime={note.data.date.toISOString()}>{formatDate(note.data.date, lang)}</time>
+        · {readingTime(note)} {t("notes.minutes")}
+      </p>
+    </header>
+    <div class="prose">
+      <Content />
+    </div>
+  </article>
+</Base>

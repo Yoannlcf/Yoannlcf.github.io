@@ -1,0 +1,40 @@
+---
+import Base from "../layouts/Base.astro";
+import { type Lang, routes, notePath, formatDate, useTranslations } from "../i18n/ui";
+import { getNotes, slugOf, readingTime } from "../content-helpers";
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const other: Lang = lang === "fr" ? "en" : "fr";
+const notes = await getNotes(lang);
+---
+
+<Base lang={lang} title={t("notes.title")} description={t("notes.intro")} altHref={routes.notes[other]}>
+  <div class="container page narrow">
+    <header class="page-head">
+      <h1>{t("notes.title")}</h1>
+      <p class="lead">{t("notes.intro")}</p>
+    </header>
+    {notes.length === 0 && <p>{t("notes.empty")}</p>}
+    <ul class="note-cards">
+      {
+        notes.map((n) => (
+          <li class="card note-card">
+            <h2 class="card-title">
+              <a class="card-link" href={notePath(lang, slugOf(n.id))}>{n.data.title}</a>
+            </h2>
+            <p class="note-meta">
+              <time datetime={n.data.date.toISOString()}>{formatDate(n.data.date, lang)}</time>
+              · {readingTime(n)} {t("notes.minutes")}
+            </p>
+            <p>{n.data.description}</p>
+            <ul class="tags">{n.data.tags.map((tag) => <li>{tag}</li>)}</ul>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</Base>

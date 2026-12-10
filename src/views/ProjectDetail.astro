@@ -1,0 +1,86 @@
+---
+import { Image } from "astro:assets";
+import { render, type CollectionEntry } from "astro:content";
+import Base from "../layouts/Base.astro";
+import Architecture from "../components/Architecture.astro";
+import StatusBadge from "../components/StatusBadge.astro";
+import { type Lang, routes, projectPath, useTranslations } from "../i18n/ui";
+import { slugOf } from "../content-helpers";
+
+interface Props {
+  project: CollectionEntry<"projects">;
+  lang: Lang;
+  hasTranslation: boolean;
+}
+const { project, lang, hasTranslation } = Astro.props;
+const t = useTranslations(lang);
+const other: Lang = lang === "fr" ? "en" : "fr";
+const slug = slugOf(project.id);
+const { title, summary, status, problem, stack, architecture, results, links, cover, coverAlt } = project.data;
+const { Content } = await render(project);
+const altHref = hasTranslation ? projectPath(other, slug) : routes.projects[other];
+---
+
+<Base lang={lang} title={title} description={summary} altHref={altHref} ogType="article">
+  <article class="container page project-page">
+    <nav class="breadcrumb" aria-label="Breadcrumb">
+      <a href={routes.projects[lang]}>← {t("project.back")}</a>
+    </nav>
+
+    <header class="page-head">
+      <StatusBadge status={status} lang={lang} />
+      <h1>{title}</h1>
+      <p class="lead">{summary}</p>
+      <div class="actions">
+        {links.demo && <a class="btn btn-primary" href={links.demo}>{t("project.demo")}</a>}
+        <a class:list={["btn", { "btn-primary": !links.demo }]} href={links.code}>{t("project.code")}</a>
+        {links.doc && <a class="btn" href={links.doc}>{t("project.doc")}</a>}
+      </div>
+    </header>
+
+    <section aria-labelledby="results">
+      <h2 id="results">{t("project.results")}</h2>
+      <dl class="results">
+        {
+          results.map((r) => (
+            <div class="result">
+              <dt class="result-label">{r.label}</dt>
+              <dd class="result-value">{r.value}</dd>
+            </div>
+          ))
+        }
+      </dl>
+    </section>
+
+    <section aria-labelledby="problem">
+      <h2 id="problem">{t("project.problem")}</h2>
+      <p class="prose-text">{problem}</p>
+    </section>
+
+    <section aria-labelledby="architecture">
+      <h2 id="architecture">{t("project.architecture")}</h2>
+      <Architecture steps={architecture} label={t("project.architecture")} />
+    </section>
+
+    <section aria-labelledby="stack">
+      <h2 id="stack">{t("project.stack")}</h2>
+      <ul class="tags">
+        {stack.map((s) => <li>{s}</li>)}
+      </ul>
+    </section>
+
+    {
+      cover && (
+        <figure class="cover-figure">
+          <Image src={cover} alt={coverAlt ?? ""} widths={[640, 1024, 1400]} sizes="(max-width: 1100px) 100vw, 1040px" />
+          {coverAlt && <figcaption>{coverAlt}</figcaption>}
+        </figure>
+      )
+    }
+
+    <section aria-labelledby="details" class="prose">
+      <h2 id="details">{t("project.details")}</h2>
+      <Content />
+    </section>
+  </article>
+</Base>

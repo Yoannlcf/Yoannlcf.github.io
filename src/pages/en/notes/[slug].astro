@@ -1,0 +1,24 @@
+---
+// Une page par fichier Markdown de src/content/notes/en/
+import { getCollection } from "astro:content";
+import View from "../../../views/NoteDetail.astro";
+import { slugOf } from "../../../content-helpers";
+
+export async function getStaticPaths() {
+  const all = await getCollection("notes");
+  const other = "fr";
+  return all
+    .filter((e) => e.id.startsWith("en/") && !e.data.draft)
+    .map((entry) => ({
+      params: { slug: slugOf(entry.id) },
+      props: {
+        entry,
+        hasTranslation: all.some((e) => e.id === `${other}/${slugOf(entry.id)}`),
+      },
+    }));
+}
+
+const { entry, hasTranslation } = Astro.props;
+---
+
+<View note={entry} lang="en" hasTranslation={hasTranslation} />
