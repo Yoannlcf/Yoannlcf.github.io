@@ -45,8 +45,7 @@ const enUrl = lang === "en" ? canonical : altUrl;
     <!-- Favicon -->
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#0b1220" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#070b14" />
 
     <!-- Open Graph (aperçu sur LinkedIn, Slack, etc.) -->
     <meta property="og:type" content={ogType} />
@@ -64,7 +63,8 @@ const enUrl = lang === "en" ? canonical : altUrl;
     <script is:inline>
       (() => {
         const saved = localStorage.getItem("theme");
-        const dark = saved ? saved === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+        // Sombre par défaut ; le bouton permet de passer en clair (choix mémorisé)
+        const dark = saved ? saved === "dark" : true;
         document.documentElement.dataset.theme = dark ? "dark" : "light";
       })();
     </script>

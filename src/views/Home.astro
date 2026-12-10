@@ -1,6 +1,8 @@
 ---
 import Base from "../layouts/Base.astro";
 import ProjectCard from "../components/ProjectCard.astro";
+import RateChart from "../components/RateChart.astro";
+import PipelineRun from "../components/PipelineRun.astro";
 import { SITE } from "../consts";
 import { type Lang, routes, notePath, formatDate, useTranslations } from "../i18n/ui";
 import { getProjects, getNotes, slugOf } from "../content-helpers";
@@ -19,7 +21,9 @@ const cvHref = SITE.cvAvailable ? SITE.cvPath : routes.cv[lang];
 
 <Base lang={lang} altHref={routes.home[other]}>
   <section class="hero container">
-    <p class="eyebrow">{t("home.kicker")}</p>
+    <div class="hero-grid">
+    <div class="hero-text">
+    <p class="eyebrow"><span class="pulse" aria-hidden="true"></span>{t("home.kicker")}</p>
     <h1>{SITE.name}</h1>
     <p class="tagline">{t("home.tagline")}</p>
     <p class="hero-intro">{t("home.intro")}</p>
@@ -27,6 +31,12 @@ const cvHref = SITE.cvAvailable ? SITE.cvPath : routes.cv[lang];
       <a class="btn btn-primary" href={routes.projects[lang]}>{t("home.cta.projects")}</a>
       <a class="btn" href={cvHref}>{t("home.cta.cv")}</a>
       <a class="btn" href={SITE.linkedin} rel="me">{t("home.cta.linkedin")}</a>
+    </div>
+    </div>
+    <div class="hero-visual">
+      <RateChart lang={lang} />
+      <PipelineRun lang={lang} />
+    </div>
     </div>
 
     <dl class="facts">
@@ -39,7 +49,7 @@ const cvHref = SITE.cvAvailable ? SITE.cvPath : routes.cv[lang];
 
   <section class="section container" aria-labelledby="featured-title">
     <div class="section-head">
-      <h2 id="featured-title">{t("home.featured")}</h2>
+      <h2 id="featured-title"><span class="h-index" aria-hidden="true">01</span>{t("home.featured")}</h2>
       <a href={routes.projects[lang]}>{t("home.allProjects")} →</a>
     </div>
     <div class="grid-2">
@@ -51,7 +61,7 @@ const cvHref = SITE.cvAvailable ? SITE.cvPath : routes.cv[lang];
     notes.length > 0 && (
       <section class="section container" aria-labelledby="notes-title">
         <div class="section-head">
-          <h2 id="notes-title">{t("home.latestNotes")}</h2>
+          <h2 id="notes-title"><span class="h-index" aria-hidden="true">02</span>{t("home.latestNotes")}</h2>
           <a href={routes.notes[lang]}>{t("home.allNotes")} →</a>
         </div>
         <ul class="note-list">

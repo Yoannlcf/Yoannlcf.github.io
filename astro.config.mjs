@@ -9,7 +9,7 @@ export default defineConfig({
   trailingSlash: "always",
   markdown: {
     // Coloration du code dans les notes, en clair et en sombre
-    shikiConfig: { themes: { light: "github-light", dark: "github-dark" } },
+    shikiConfig: { themes: { light: "github-light-default", dark: "github-dark-default" } },
   },
   integrations: [
     sitemap({

@@ -1,0 +1,50 @@
+---
+// Carte de l'accueil : une vraie exécution du flow Prefect du projet BCE,
+// présentée comme une console de supervision. Les étapes passent au vert
+// une par une au chargement (une seule fois, et pas du tout si l'utilisateur
+// a demandé de réduire les animations).
+import { type Lang } from "../i18n/ui";
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const fr = lang === "fr";
+
+const tasks = [
+  { name: "extract_exchange_rates", detail: fr ? "API BCE · EXR" : "ECB API · EXR" },
+  { name: "extract_interest_rates", detail: fr ? "API BCE · FM" : "ECB API · FM" },
+  { name: "load_to_duckdb", detail: "raw_exchange_rates, raw_interest_rates" },
+  { name: "check_raw_data", detail: fr ? "6/6 contrôles PASS" : "6/6 checks PASS" },
+  { name: "dbt_build", detail: "PASS=18 · 4 models, 14 tests" },
+];
+---
+
+<figure class="console" aria-label={fr ? "Exemple d'exécution du pipeline BCE orchestré par Prefect" : "Example run of the ECB pipeline orchestrated by Prefect"}>
+  <div class="console-bar" aria-hidden="true">
+    <span class="dot"></span><span class="dot"></span><span class="dot"></span>
+    <span class="console-title">prefect · ecb-rates-pipeline</span>
+  </div>
+  <div class="console-body">
+    <p class="console-line console-muted">$ python -m src.flow</p>
+    <ol class="tasks">
+      {
+        tasks.map((t, i) => (
+          <li class="task" style={`--i:${i}`}>
+            <span class="task-icon" aria-hidden="true">✓</span>
+            <span class="task-name">{t.name}</span>
+            <span class="task-detail">{t.detail}</span>
+          </li>
+        ))
+      }
+    </ol>
+    <p class="console-line console-ok">
+      Flow run <strong>Completed</strong> · 29 s · {fr ? "planifié lun-ven 17:00 (Paris)" : "scheduled Mon-Fri 17:00 (Paris)"}
+    </p>
+  </div>
+  <figcaption class="sr-only">
+    {fr
+      ? "Les deux extractions, le chargement, le contrôle qualité et le build dbt réussissent, en 29 secondes."
+      : "Both extractions, the load, the quality gate and the dbt build succeed, in 29 seconds."}
+  </figcaption>
+</figure>
