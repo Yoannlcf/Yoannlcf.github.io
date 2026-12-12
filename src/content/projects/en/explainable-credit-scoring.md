@@ -1,7 +1,7 @@
 ---
 title: "Explainable credit scoring"
 summary: "A model that estimates the probability that a client defaults on their credit card, explains every decision in plain language and answers through an API in Docker."
-status: wip
+status: done
 order: 2
 featured: true
 problem: "A bank must estimate its clients' default risk, but it must also be able to justify every credit refusal, to the client and to the regulator. An accurate but opaque model is not enough. The project starts from a public dataset of 30,000 credit card clients (UCI, Taiwan). It compares an advanced model with a simple baseline, checks that its probabilities can be trusted, picks a threshold from the cost of errors, and explains every decision client by client."
@@ -29,6 +29,7 @@ results:
 links:
   code: "https://github.com/Yoannlcf/explainable-credit-scoring"
   demo: "https://explainable-credit-scoring.onrender.com"
+  doc: "/docs/credit-scoring-documentation.pdf"
 cover: "../../../assets/credit-shap-summary.png"
 coverAlt: "What drives the predicted risk (SHAP values on the test set): last month's payment delay dominates, followed by the credit limit."
 ---
@@ -37,7 +38,7 @@ coverAlt: "What drives the predicted risk (SHAP values on the test set): last mo
 
 - ✅ **V1 complete**: data, quality checks, two models, calibration, decision threshold, MLflow tracking, SHAP explanations, FastAPI and a Docker image. The whole pipeline reruns with one command, and 55 tests run in CI on every push.
 - ✅ **V2**: fairness audit (sex, age), drift monitoring (PSI), MLflow model registry with a champion / challenger rule, and a **live demo** where you score a client and read the reasons behind the decision.
-- ⏳ Technical documentation.
+- ✅ **Technical documentation**: 23 pages in LaTeX (in French) covering the architecture, choices, results, limits and pitfalls.
 
 ### Technical choices
 

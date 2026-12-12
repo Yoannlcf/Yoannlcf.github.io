@@ -1,7 +1,7 @@
 ---
 title: "Scoring de crédit explicable"
 summary: "Un modèle qui estime la probabilité qu'un client fasse défaut sur sa carte de crédit, explique chaque décision en langage clair et répond à travers une API dans Docker."
-status: wip
+status: done
 order: 2
 featured: true
 problem: "Une banque doit estimer le risque de défaut de ses clients, mais elle doit aussi pouvoir justifier chaque refus de crédit, au client comme au régulateur. Un modèle performant mais opaque ne suffit pas. Le projet part d'un jeu de données public de 30 000 clients de cartes de crédit (UCI, Taïwan). Il compare un modèle avancé à une référence simple, vérifie que ses probabilités sont fiables, choisit un seuil selon le coût des erreurs, et explique chaque décision client par client."
@@ -29,6 +29,7 @@ results:
 links:
   code: "https://github.com/Yoannlcf/explainable-credit-scoring"
   demo: "https://explainable-credit-scoring.onrender.com"
+  doc: "/docs/credit-scoring-documentation.pdf"
 cover: "../../../assets/credit-shap-summary.png"
 coverAlt: "Ce qui pousse le risque prédit (valeurs SHAP sur le jeu de test) : le retard de paiement du dernier mois domine, suivi du plafond de crédit."
 ---
@@ -37,7 +38,7 @@ coverAlt: "Ce qui pousse le risque prédit (valeurs SHAP sur le jeu de test) : l
 
 - ✅ **V1 terminée** : données, contrôles qualité, deux modèles, calibration, seuil de décision, suivi MLflow, explications SHAP, API FastAPI et image Docker. Tout le pipeline se relance en une commande, et 55 tests tournent dans la CI à chaque push.
 - ✅ **V2** : audit d'équité (sexe, âge), surveillance de la dérive (PSI), registre de modèles MLflow avec règle champion / challenger, et **démo en ligne** où l'on score un client et lit les raisons de la décision.
-- ⏳ Documentation technique.
+- ✅ **Documentation technique** de 23 pages en LaTeX : architecture, choix, résultats, limites et pièges rencontrés.
 
 ### Les choix techniques
 
