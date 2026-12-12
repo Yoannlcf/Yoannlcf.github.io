@@ -18,7 +18,7 @@ architecture:
   - step: "Explications"
     tool: "SHAP (global et par client)"
   - step: "Service"
-    tool: "API FastAPI dans Docker"
+    tool: "API FastAPI + démo, Docker sur Render"
 results:
   - value: "0,78"
     label: "d'AUC sur le jeu de test avec LightGBM (Gini 0,56), contre 0,71 pour la régression logistique de référence"
@@ -28,6 +28,7 @@ results:
     label: "des décisions expliquées : l'API renvoie la probabilité, la décision et les raisons principales en anglais clair"
 links:
   code: "https://github.com/Yoannlcf/explainable-credit-scoring"
+  demo: "https://explainable-credit-scoring.onrender.com"
 cover: "../../../assets/credit-shap-summary.png"
 coverAlt: "Ce qui pousse le risque prédit (valeurs SHAP sur le jeu de test) : le retard de paiement du dernier mois domine, suivi du plafond de crédit."
 ---
@@ -35,14 +36,15 @@ coverAlt: "Ce qui pousse le risque prédit (valeurs SHAP sur le jeu de test) : l
 ### Où en est le projet
 
 - ✅ **V1 terminée** : données, contrôles qualité, deux modèles, calibration, seuil de décision, suivi MLflow, explications SHAP, API FastAPI et image Docker. Tout le pipeline se relance en une commande, et 55 tests tournent dans la CI à chaque push.
-- ⏳ **V2** : registre de modèles MLflow, audit d'équité sur l'âge, surveillance de la dérive des données (PSI), déploiement en ligne avec une démo, documentation technique.
+- ✅ **V2** : audit d'équité (sexe, âge), surveillance de la dérive (PSI), registre de modèles MLflow avec règle champion / challenger, et **démo en ligne** où l'on score un client et lit les raisons de la décision.
+- ⏳ Documentation technique.
 
 ### Les choix techniques
 
 - **Une référence avant le modèle avancé.** La régression logistique donne le niveau à battre. LightGBM gagne 0,15 de Gini, surtout parce qu'il capte un saut que la droite ne voit pas : un mois de retard ajoute peu de risque, deux mois le font exploser.
 - **Des probabilités fiables, pas seulement un classement.** Le score de Brier et la courbe de calibration montrent que LightGBM annonce des probabilités proches de la réalité (2,7 points d'écart au plus par décile), ce que la logistique ne fait pas.
 - **Un seuil métier plutôt que 0,5.** Le seuil de 0,18 est choisi sur la validation croisée pour minimiser le coût des erreurs, sans jamais regarder le jeu de test. Il accepte 62 % des clients et détecte 69,6 % des défauts.
-- **Des variables sensibles exclues.** Le sexe, la situation familiale et le niveau d'études sont retirés du modèle : les retirer ne coûte que 0,003 de Gini. L'âge reste et sera audité en V2.
+- **Des variables sensibles exclues.** Le sexe, la situation familiale et le niveau d'études sont retirés du modèle : les retirer ne coûte que 0,003 de Gini. L'âge reste : l'audit d'équité montre que le retirer creuserait l'écart au détriment des moins de 25 ans.
 
 ### Ce que j'apprends
 

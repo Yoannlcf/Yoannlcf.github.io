@@ -18,7 +18,7 @@ architecture:
   - step: "Explanations"
     tool: "SHAP (global and per client)"
   - step: "Serving"
-    tool: "FastAPI in Docker"
+    tool: "FastAPI + demo, Docker on Render"
 results:
   - value: "0.78"
     label: "test-set AUC with LightGBM (Gini 0.56), against 0.71 for the logistic regression baseline"
@@ -28,6 +28,7 @@ results:
     label: "of decisions explained: the API returns the probability, the decision and the main reasons in plain English"
 links:
   code: "https://github.com/Yoannlcf/explainable-credit-scoring"
+  demo: "https://explainable-credit-scoring.onrender.com"
 cover: "../../../assets/credit-shap-summary.png"
 coverAlt: "What drives the predicted risk (SHAP values on the test set): last month's payment delay dominates, followed by the credit limit."
 ---
@@ -35,14 +36,15 @@ coverAlt: "What drives the predicted risk (SHAP values on the test set): last mo
 ### Project status
 
 - ✅ **V1 complete**: data, quality checks, two models, calibration, decision threshold, MLflow tracking, SHAP explanations, FastAPI and a Docker image. The whole pipeline reruns with one command, and 55 tests run in CI on every push.
-- ⏳ **V2**: MLflow model registry, fairness audit on age, data drift monitoring (PSI), online deployment with a demo, technical documentation.
+- ✅ **V2**: fairness audit (sex, age), drift monitoring (PSI), MLflow model registry with a champion / challenger rule, and a **live demo** where you score a client and read the reasons behind the decision.
+- ⏳ Technical documentation.
 
 ### Technical choices
 
 - **A baseline before the advanced model.** Logistic regression sets the bar. LightGBM gains 0.15 of Gini, mostly because it captures a jump a straight line misses: one month late adds little risk, two months late makes it soar.
 - **Trustworthy probabilities, not just a ranking.** The Brier score and the calibration curve show that LightGBM's probabilities match reality (at most 2.7 points off per decile), which the logistic model does not.
 - **A business threshold instead of 0.5.** The 0.18 threshold is chosen on cross-validation to minimise the cost of errors, never looking at the test set. It approves 62% of clients and catches 69.6% of defaulters.
-- **Sensitive attributes excluded.** Sex, marital status and education are removed from the model, at a cost of only 0.003 of Gini. Age stays and will be audited in V2.
+- **Sensitive attributes excluded.** Sex, marital status and education are removed from the model, at a cost of only 0.003 of Gini. Age stays: the fairness audit shows that removing it would widen the gap against clients aged 25 and under.
 
 ### What I am learning
 
