@@ -6,8 +6,9 @@ import Architecture from "../components/Architecture.astro";
 import StatusBadge from "../components/StatusBadge.astro";
 import PipelineRun from "../components/PipelineRun.astro";
 import RateChart from "../components/RateChart.astro";
+import ContactCta from "../components/ContactCta.astro";
 import { type Lang, routes, projectPath, useTranslations } from "../i18n/ui";
-import { slugOf } from "../content-helpers";
+import { slugOf, getProjects } from "../content-helpers";
 
 interface Props {
   project: CollectionEntry<"projects">;
@@ -18,9 +19,15 @@ const { project, lang, hasTranslation } = Astro.props;
 const t = useTranslations(lang);
 const other: Lang = lang === "fr" ? "en" : "fr";
 const slug = slugOf(project.id);
-const { title, summary, status, problem, stack, architecture, results, links, cover, coverAlt } = project.data;
+const { title, summary, status, problem, stack, architecture, orchestration, results, links, cover, coverAlt } = project.data;
 const { Content } = await render(project);
 const altHref = hasTranslation ? projectPath(other, slug) : routes.projects[other];
+
+// Projet suivant (le premier après le dernier), pour ne pas finir en impasse
+const all = await getProjects(lang);
+const idx = all.findIndex((p) => slugOf(p.id) === slug);
+const nextProject = all.length > 1 ? all[(idx + 1) % all.length] : undefined;
+const next = nextProject && { title: nextProject.data.title, href: projectPath(lang, slugOf(nextProject.id)) };
 ---
 
 <Base lang={lang} title={title} description={summary} altHref={altHref} ogType="article">
@@ -38,6 +45,7 @@ const altHref = hasTranslation ? projectPath(other, slug) : routes.projects[othe
         <a class:list={["btn", { "btn-primary": !links.demo }]} href={links.code}>{t("project.code")}</a>
         {links.doc && <a class="btn" href={links.doc}>{t("project.doc")}</a>}
       </div>
+      {links.demo && <p class="demo-note">{t("project.demoNote")}</p>}
     </header>
 
     <section aria-labelledby="results">
@@ -61,7 +69,13 @@ const altHref = hasTranslation ? projectPath(other, slug) : routes.projects[othe
 
     <section aria-labelledby="architecture">
       <h2 id="architecture">{t("project.architecture")}</h2>
-      <Architecture steps={architecture} label={t("project.architecture")} />
+      <Architecture
+        steps={architecture}
+        orchestration={orchestration}
+        label={t("project.architecture")}
+        title={slug}
+        status={`${architecture.length} ${t("arch.steps")}`}
+      />
       {slug === "ecb-rates-pipeline" && <PipelineRun lang={lang} />}
       {slug === "ecb-rates-pipeline" && <RateChart lang={lang} link={false} />}
     </section>
@@ -76,7 +90,7 @@ const altHref = hasTranslation ? projectPath(other, slug) : routes.projects[othe
     {
       cover && (
         <figure class="cover-figure">
-          <Image src={cover} alt={coverAlt ?? ""} widths={[640, 1024, 1400]} sizes="(max-width: 1100px) 100vw, 1040px" />
+          <Image src={cover} alt={coverAlt ? "" : title} widths={[640, 1024, 1400]} sizes="(max-width: 1100px) 100vw, 1040px" />
           {coverAlt && <figcaption>{coverAlt}</figcaption>}
         </figure>
       )
@@ -86,5 +100,7 @@ const altHref = hasTranslation ? projectPath(other, slug) : routes.projects[othe
       <h2 id="details">{t("project.details")}</h2>
       <Content />
     </section>
+
+    <ContactCta lang={lang} next={next} />
   </article>
 </Base>

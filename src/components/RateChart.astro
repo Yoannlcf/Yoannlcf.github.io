@@ -65,7 +65,7 @@ const years = ["2024", "2025", "2026"];
       </defs>
       {[2, 3, 4].map((r) => <line class="rate-grid" x1="0" x2={W} y1={y(r)} y2={y(r)} />)}
       <path class="rate-area" d={area} fill="url(#rate-fill)"></path>
-      <path class="rate-line" d={path} pathLength="1"></path>
+      <path class="rate-line" d={path}></path>
     </svg>
     {[2, 3, 4].map((r) => (
       <span class="rate-tick" style={`top:${pct(y(r), H)}`} aria-hidden="true">{fr ? `${r} %` : `${r}%`}</span>

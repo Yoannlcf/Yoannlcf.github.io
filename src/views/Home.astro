@@ -2,6 +2,7 @@
 import Base from "../layouts/Base.astro";
 import ProjectCard from "../components/ProjectCard.astro";
 import Architecture from "../components/Architecture.astro";
+import ContactCta from "../components/ContactCta.astro";
 import { SITE } from "../consts";
 import { type Lang, routes, notePath, projectPath, formatDate, useTranslations } from "../i18n/ui";
 import { getProjects, getNotes, slugOf } from "../content-helpers";
@@ -47,7 +48,11 @@ const facts = [
       <p class="hero-intro">{t("home.intro")}</p>
       <div class="actions">
         <a class="btn btn-primary" href={routes.projects[lang]}>{t("home.cta.projects")}</a>
-        <a class="btn" href={cvHref}>{t("home.cta.cv")}</a>
+        {SITE.cvAvailable ? (
+          <a class="btn" href={cvHref}>{t("home.cta.cv")}</a>
+        ) : (
+          <a class="btn" href={routes.contact[lang]}>{t("home.cta.contact")}</a>
+        )}
         <a class="btn" href={SITE.linkedin} rel="me">{t("home.cta.linkedin")}</a>
       </div>
       <dl class="facts">
@@ -65,9 +70,10 @@ const facts = [
         <figure class="hero-die">
           <Architecture
             steps={lead.data.architecture}
+            orchestration={lead.data.orchestration}
             label={`${t("project.architecture")} : ${lead.data.title}`}
             title={leadSlug}
-            status={t(lead.data.status === "done" ? "status.done" : "status.wip")}
+            status={`${lead.data.architecture.length} ${t("arch.steps")}`}
           />
           <figcaption>
             {fr ? "Le pipeline de mon projet phare, étape par étape." : "The pipeline behind my main project, step by step."}{" "}
@@ -92,7 +98,7 @@ const facts = [
     notes.length > 0 && (
       <section class="section container" aria-labelledby="notes-title">
         <div class="section-head">
-          <h2 id="notes-title">{t("home.latestNotes")}</h2>
+          <h2 id="notes-title">{notes.length > 1 ? t("home.latestNotes") : t("home.latestNote")}</h2>
           <a href={routes.notes[lang]}>{t("home.allNotes")}</a>
         </div>
         <ul class="note-list">
@@ -106,4 +112,8 @@ const facts = [
       </section>
     )
   }
+
+  <div class="container">
+    <ContactCta lang={lang} />
+  </div>
 </Base>

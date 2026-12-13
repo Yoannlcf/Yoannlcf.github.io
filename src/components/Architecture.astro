@@ -1,16 +1,19 @@
 ---
-// Schéma d'architecture généré à partir du champ `architecture` du Markdown,
-// dessiné comme le plan d'une puce : chaque étape est un bloc, reliée à la
+// Schéma d'architecture généré à partir du frontmatter du projet, dessiné
+// comme le plan d'une puce : chaque étape est un bloc numéroté, reliée à la
 // suivante par une piste en cuivre. Les blocs serpentent sur des rangées de
-// trois (gauche → droite, puis droite → gauche). HTML et CSS seulement :
-// lisible par un lecteur d'écran, sans JavaScript.
+// trois (gauche → droite, puis droite → gauche). L'orchestration, quand elle
+// existe, pilote tout le flux : elle est dessinée comme un cadre autour des
+// étapes, pas comme une étape de plus. HTML et CSS seulement : lisible par un
+// lecteur d'écran, sans JavaScript.
 interface Props {
   steps: { step: string; tool: string }[];
   label: string;
+  orchestration?: { step: string; tool: string };
   title?: string; // inscription en haut du cadre (ex. nom du dépôt)
-  status?: string; // inscription à droite (ex. « 29 s, PASS »)
+  status?: string; // inscription à droite
 }
-const { steps, label, title, status } = Astro.props;
+const { steps, label, orchestration, title, status } = Astro.props;
 const COLS = 3;
 
 const cells = steps.map((s, i) => {
@@ -22,6 +25,7 @@ const cells = steps.map((s, i) => {
   const dir = last ? "none" : pos === COLS - 1 ? "down" : row % 2 === 0 ? "right" : "left";
   return { ...s, row: row + 1, col, dir, i };
 });
+const pad = (n: number) => String(n).padStart(2, "0");
 ---
 
 <div class="die">
@@ -33,14 +37,25 @@ const cells = steps.map((s, i) => {
       </p>
     )
   }
-  <ol class="architecture" aria-label={label}>
+  <div class:list={["die-core", { "die-orchestrated": orchestration }]}>
     {
-      cells.map((c) => (
-        <li class="arch-step" data-dir={c.dir} style={`--r:${c.row};--c:${c.col};--i:${c.i}`}>
-          <span class="arch-name">{c.step}</span>
-          <span class="arch-tool">{c.tool}</span>
-        </li>
-      ))
+      orchestration && (
+        <p class="orchestrator">
+          <span class="orchestrator-name">{orchestration.step}</span>
+          <span class="arch-tool">{orchestration.tool}</span>
+        </p>
+      )
     }
-  </ol>
+    <ol class="architecture" aria-label={label}>
+      {
+        cells.map((c) => (
+          <li class="arch-step" data-dir={c.dir} style={`--r:${c.row};--c:${c.col};--i:${c.i}`}>
+            <span class="arch-index" aria-hidden="true">{pad(c.i + 1)}</span>
+            <span class="arch-name">{c.step}</span>
+            <span class="arch-tool">{c.tool}</span>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
 </div>

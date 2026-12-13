@@ -18,6 +18,8 @@ const projects = defineCollection({
       problem: z.string(),
       stack: z.array(z.string()),
       architecture: z.array(z.object({ step: z.string(), tool: z.string() })),
+      // Outil qui pilote tout le flux (dessiné comme un cadre autour des étapes)
+      orchestration: z.object({ step: z.string(), tool: z.string() }).optional(),
       results: z.array(z.object({ value: z.string(), label: z.string() })).max(3),
       links: z.object({
         code: z.string().url(),

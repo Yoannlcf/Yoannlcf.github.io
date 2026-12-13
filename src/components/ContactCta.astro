@@ -1,0 +1,28 @@
+---
+// Bloc de fin de page : ce que je cherche, un bouton pour m'écrire et,
+// sur une page projet, un lien vers le projet suivant.
+import { SITE } from "../consts";
+import { type Lang, useTranslations } from "../i18n/ui";
+
+interface Props {
+  lang: Lang;
+  next?: { title: string; href: string };
+}
+const { lang, next } = Astro.props;
+const t = useTranslations(lang);
+---
+
+<section class="cta" aria-labelledby="cta-title">
+  <h2 id="cta-title">{t("cta.title")}</h2>
+  <p>{t("cta.text")}</p>
+  <div class="actions">
+    <a class="btn btn-primary" href={`mailto:${SITE.email}`}>{t("cta.mail")}</a>
+    {
+      next && (
+        <a class="btn" href={next.href}>
+          {t("cta.next")} : {next.title}
+        </a>
+      )
+    }
+  </div>
+</section>

@@ -15,10 +15,11 @@ architecture:
     tool: "6 contrôles SQL"
   - step: "Transformation"
     tool: "dbt (staging → marts)"
-  - step: "Orchestration"
-    tool: "Prefect (planifié, relances)"
   - step: "Restitution"
     tool: "Dashboard Streamlit"
+orchestration:
+  step: "Orchestration"
+  tool: "Prefect (planifié, relances)"
 results:
   - value: "20"
     label: "contrôles automatiques sur les données (6 contrôles SQL et 14 tests dbt)"

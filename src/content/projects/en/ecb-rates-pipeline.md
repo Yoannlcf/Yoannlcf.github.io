@@ -15,10 +15,11 @@ architecture:
     tool: "6 SQL checks"
   - step: "Transform"
     tool: "dbt (staging → marts)"
-  - step: "Orchestrate"
-    tool: "Prefect (scheduled, retries)"
   - step: "Serve"
     tool: "Streamlit dashboard"
+orchestration:
+  step: "Orchestrate"
+  tool: "Prefect (scheduled, retries)"
 results:
   - value: "20"
     label: "automated data checks (6 SQL checks and 14 dbt tests)"
