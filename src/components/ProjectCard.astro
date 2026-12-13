@@ -1,4 +1,6 @@
 ---
+// Carte de projet : image d'un côté, texte de l'autre (alterné avec `flip`).
+// Toute la carte est cliquable, mais il n'y a qu'un lien pour le clavier.
 import { Image } from "astro:assets";
 import type { CollectionEntry } from "astro:content";
 import { type Lang, projectPath, useTranslations } from "../i18n/ui";
@@ -9,39 +11,41 @@ interface Props {
   project: CollectionEntry<"projects">;
   lang: Lang;
   headingLevel?: 2 | 3;
+  flip?: boolean;
 }
-const { project, lang, headingLevel = 3 } = Astro.props;
+const { project, lang, headingLevel = 3, flip = false } = Astro.props;
 const t = useTranslations(lang);
 const { title, summary, status, stack, results, cover, coverAlt } = project.data;
 const href = projectPath(lang, slugOf(project.id));
 const Heading = `h${headingLevel}` as "h2" | "h3";
+const lead = results[0];
 ---
 
-<article class="card project-card">
+<article class:list={["project", { "project-flip": flip, "project-no-cover": !cover }]}>
   {
     cover && (
-      <Image src={cover} alt={coverAlt ?? ""} widths={[480, 800]} sizes="(max-width: 760px) 100vw, 520px" class="card-cover" />
+      <div class="project-media">
+        <Image src={cover} alt={coverAlt ?? ""} widths={[480, 800, 1100]} sizes="(max-width: 860px) 100vw, 560px" />
+      </div>
     )
   }
-  <div class="card-body">
-    <div class="card-meta"><StatusBadge status={status} lang={lang} /></div>
-    <Heading class="card-title">
-      <a href={href} class="card-link">{title}</a>
+  <div class="project-body">
+    <StatusBadge status={status} lang={lang} />
+    <Heading class="project-title">
+      <a href={href} class="project-link">{title}</a>
     </Heading>
-    <p>{summary}</p>
-    <dl class="mini-results">
-      {
-        results.slice(0, 2).map((r) => (
-          <div>
-            <dt>{r.label}</dt>
-            <dd>{r.value}</dd>
-          </div>
-        ))
-      }
-    </dl>
-    <ul class="tags" aria-label={t("project.stack")}>
-      {stack.slice(0, 6).map((s) => <li>{s}</li>)}
-    </ul>
-    <span class="card-more" aria-hidden="true">{t("project.readMore")} →</span>
+    <p class="project-summary">{summary}</p>
+    {
+      lead && (
+        <p class="project-figure">
+          <strong>{lead.value}</strong> {lead.label}
+        </p>
+      )
+    }
+    <p class="project-stack-line">
+      <span class="sr-only">{t("project.stack")} : </span>
+      {stack.slice(0, 7).join(", ")}
+    </p>
+    <span class="project-more" aria-hidden="true">{t("project.readMore")}</span>
   </div>
 </article>

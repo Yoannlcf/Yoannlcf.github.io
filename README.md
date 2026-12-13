@@ -11,6 +11,15 @@ Site statique construit avec [Astro](https://astro.build), hébergé gratuitemen
 
 ---
 
+## Design
+
+Style « puce de silicium » : le site ressemble au plan d'une puce vu au microscope.
+
+- **Couleurs** : fond violet profond (silicium) et accent cuivre (les pistes du circuit), plus un liseré irisé comme seule touche vive. En mode clair, fond lilas très pâle et cuivre plus sombre pour rester lisible. Tout est réglé en haut de `src/styles/global.css`.
+- **Typo** : Archivo, auto-hébergée via `@fontsource-variable/archivo` (aucune requête vers Google Fonts). Son axe de largeur sert à élargir le nom et les titres.
+- **Élément signature** : le schéma d'architecture dessiné comme un circuit (`src/components/Architecture.astro`), généré à partir du champ `architecture` de chaque projet. Sur l'accueil, il montre le projet phare. Seule animation du site : le courant qui passe d'un bloc à l'autre au chargement (désactivée si le système demande moins d'animations).
+- **Page du projet BCE** : la console du vrai run Prefect et le graphique du taux de dépôt de la BCE (`src/components/RateChart.astro`), calculé au build.
+
 ## 1. Lancer le site sur mon ordinateur
 
 Il faut [Node.js](https://nodejs.org) en version 22.23 ou plus (`node -v` pour vérifier).

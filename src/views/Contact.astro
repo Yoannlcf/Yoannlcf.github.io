@@ -18,15 +18,15 @@ const other: Lang = lang === "fr" ? "en" : "fr";
       <p class="lead">{t("contact.intro")}</p>
     </header>
     <ul class="contact-list">
-      <li class="card">
+      <li>
         <span class="contact-label">{t("contact.email")}</span>
         <a href={`mailto:${SITE.email}`}>{SITE.email}</a>
       </li>
-      <li class="card">
+      <li>
         <span class="contact-label">{t("contact.linkedin")}</span>
         <a href={SITE.linkedin} rel="me">linkedin.com/in/yoann-lehong-cheffson</a>
       </li>
-      <li class="card">
+      <li>
         <span class="contact-label">{t("contact.github")}</span>
         <a href={SITE.github} rel="me">github.com/{SITE.githubUser}</a>
       </li>

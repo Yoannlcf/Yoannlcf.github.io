@@ -4,6 +4,8 @@ import { render, type CollectionEntry } from "astro:content";
 import Base from "../layouts/Base.astro";
 import Architecture from "../components/Architecture.astro";
 import StatusBadge from "../components/StatusBadge.astro";
+import PipelineRun from "../components/PipelineRun.astro";
+import RateChart from "../components/RateChart.astro";
 import { type Lang, routes, projectPath, useTranslations } from "../i18n/ui";
 import { slugOf } from "../content-helpers";
 
@@ -24,7 +26,7 @@ const altHref = hasTranslation ? projectPath(other, slug) : routes.projects[othe
 <Base lang={lang} title={title} description={summary} altHref={altHref} ogType="article">
   <article class="container page project-page">
     <nav class="breadcrumb" aria-label="Breadcrumb">
-      <a href={routes.projects[lang]}>← {t("project.back")}</a>
+      <a href={routes.projects[lang]}>{t("project.back")}</a>
     </nav>
 
     <header class="page-head">
@@ -60,6 +62,8 @@ const altHref = hasTranslation ? projectPath(other, slug) : routes.projects[othe
     <section aria-labelledby="architecture">
       <h2 id="architecture">{t("project.architecture")}</h2>
       <Architecture steps={architecture} label={t("project.architecture")} />
+      {slug === "ecb-rates-pipeline" && <PipelineRun lang={lang} />}
+      {slug === "ecb-rates-pipeline" && <RateChart lang={lang} link={false} />}
     </section>
 
     <section aria-labelledby="stack">

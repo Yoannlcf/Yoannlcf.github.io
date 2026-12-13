@@ -19,16 +19,16 @@ const notes = await getNotes(lang);
       <p class="lead">{t("notes.intro")}</p>
     </header>
     {notes.length === 0 && <p>{t("notes.empty")}</p>}
-    <ul class="note-cards">
+    <ul class="note-index">
       {
         notes.map((n) => (
-          <li class="card note-card">
-            <h2 class="card-title">
-              <a class="card-link" href={notePath(lang, slugOf(n.id))}>{n.data.title}</a>
+          <li>
+            <h2 class="note-title">
+              <a href={notePath(lang, slugOf(n.id))}>{n.data.title}</a>
             </h2>
             <p class="note-meta">
-              <time datetime={n.data.date.toISOString()}>{formatDate(n.data.date, lang)}</time>
-              · {readingTime(n)} {t("notes.minutes")}
+              <time datetime={n.data.date.toISOString()}>{formatDate(n.data.date, lang)}</time>,{" "}
+              {readingTime(n)} {t("notes.minutes")}
             </p>
             <p>{n.data.description}</p>
             <ul class="tags">{n.data.tags.map((tag) => <li>{tag}</li>)}</ul>

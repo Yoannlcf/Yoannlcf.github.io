@@ -1,10 +1,9 @@
 ---
 import Base from "../layouts/Base.astro";
 import ProjectCard from "../components/ProjectCard.astro";
-import RateChart from "../components/RateChart.astro";
-import PipelineRun from "../components/PipelineRun.astro";
+import Architecture from "../components/Architecture.astro";
 import { SITE } from "../consts";
-import { type Lang, routes, notePath, formatDate, useTranslations } from "../i18n/ui";
+import { type Lang, routes, notePath, projectPath, formatDate, useTranslations } from "../i18n/ui";
 import { getProjects, getNotes, slugOf } from "../content-helpers";
 
 interface Props {
@@ -13,47 +12,79 @@ interface Props {
 const { lang } = Astro.props;
 const t = useTranslations(lang);
 const other: Lang = lang === "fr" ? "en" : "fr";
+const fr = lang === "fr";
 
 const featured = (await getProjects(lang)).filter((p) => p.data.featured).slice(0, 2);
 const notes = (await getNotes(lang)).slice(0, 3);
 const cvHref = SITE.cvAvailable ? SITE.cvPath : routes.cv[lang];
+
+// Le nom sur deux lignes : prénom et premier nom en léger, dernier nom en gras
+const words = SITE.name.split(" ");
+const nameStart = words.slice(0, -1).join(" ");
+const nameEnd = words.at(-1);
+
+// Le projet phare est dessiné en grand dans l'en-tête, comme un plan de puce
+const lead = featured[0];
+const leadSlug = lead ? slugOf(lead.id) : "";
+
+const facts = [
+  { label: fr ? "École" : "School", value: t("home.facts.school") },
+  { label: fr ? "Poste visé" : "Target role", value: t("home.facts.target") },
+  { label: fr ? "Secteur" : "Sector", value: t("home.facts.sector") },
+  { label: fr ? "Début" : "Start", value: t("home.facts.start") },
+];
 ---
 
 <Base lang={lang} altHref={routes.home[other]}>
-  <section class="hero container">
-    <div class="hero-grid">
+  <section class="hero container" aria-labelledby="hero-title">
     <div class="hero-text">
-    <p class="eyebrow"><span class="pulse" aria-hidden="true"></span>{t("home.kicker")}</p>
-    <h1>{SITE.name}</h1>
-    <p class="tagline">{t("home.tagline")}</p>
-    <p class="hero-intro">{t("home.intro")}</p>
-    <div class="actions">
-      <a class="btn btn-primary" href={routes.projects[lang]}>{t("home.cta.projects")}</a>
-      <a class="btn" href={cvHref}>{t("home.cta.cv")}</a>
-      <a class="btn" href={SITE.linkedin} rel="me">{t("home.cta.linkedin")}</a>
-    </div>
-    </div>
-    <div class="hero-visual">
-      <RateChart lang={lang} />
-      <PipelineRun lang={lang} />
-    </div>
+      <h1 id="hero-title">
+        <span class="name-start">{nameStart}</span>
+        <span class="name-end">{nameEnd}</span>
+      </h1>
+      <div class="film" aria-hidden="true"></div>
+      <p class="tagline">{t("home.tagline")}</p>
+      <p class="hero-intro">{t("home.intro")}</p>
+      <div class="actions">
+        <a class="btn btn-primary" href={routes.projects[lang]}>{t("home.cta.projects")}</a>
+        <a class="btn" href={cvHref}>{t("home.cta.cv")}</a>
+        <a class="btn" href={SITE.linkedin} rel="me">{t("home.cta.linkedin")}</a>
+      </div>
+      <dl class="facts">
+        {facts.map((f) => (
+          <div>
+            <dt>{f.label}</dt>
+            <dd>{f.value}</dd>
+          </div>
+        ))}
+      </dl>
     </div>
 
-    <dl class="facts">
-      <div><dt>{t("nav.background")}</dt><dd>{t("home.facts.school")}</dd></div>
-      <div><dt>{lang === "fr" ? "Poste visé" : "Target role"}</dt><dd>{t("home.facts.target")}</dd></div>
-      <div><dt>{lang === "fr" ? "Secteur" : "Sector"}</dt><dd>{t("home.facts.sector")}</dd></div>
-      <div><dt>{lang === "fr" ? "Début" : "Start"}</dt><dd>{t("home.facts.start")}</dd></div>
-    </dl>
+    {
+      lead && (
+        <figure class="hero-die">
+          <Architecture
+            steps={lead.data.architecture}
+            label={`${t("project.architecture")} : ${lead.data.title}`}
+            title={leadSlug}
+            status={t(lead.data.status === "done" ? "status.done" : "status.wip")}
+          />
+          <figcaption>
+            {fr ? "Le pipeline de mon projet phare, étape par étape." : "The pipeline behind my main project, step by step."}{" "}
+            <a href={projectPath(lang, leadSlug)}>{lead.data.title}</a>
+          </figcaption>
+        </figure>
+      )
+    }
   </section>
 
   <section class="section container" aria-labelledby="featured-title">
     <div class="section-head">
-      <h2 id="featured-title"><span class="h-index" aria-hidden="true">01</span>{t("home.featured")}</h2>
-      <a href={routes.projects[lang]}>{t("home.allProjects")} →</a>
+      <h2 id="featured-title">{t("home.featured")}</h2>
+      <a href={routes.projects[lang]}>{t("home.allProjects")}</a>
     </div>
-    <div class="grid-2">
-      {featured.map((p) => <ProjectCard project={p} lang={lang} />)}
+    <div class="project-stack">
+      {featured.map((p, i) => <ProjectCard project={p} lang={lang} flip={i % 2 === 1} />)}
     </div>
   </section>
 
@@ -61,8 +92,8 @@ const cvHref = SITE.cvAvailable ? SITE.cvPath : routes.cv[lang];
     notes.length > 0 && (
       <section class="section container" aria-labelledby="notes-title">
         <div class="section-head">
-          <h2 id="notes-title"><span class="h-index" aria-hidden="true">02</span>{t("home.latestNotes")}</h2>
-          <a href={routes.notes[lang]}>{t("home.allNotes")} →</a>
+          <h2 id="notes-title">{t("home.latestNotes")}</h2>
+          <a href={routes.notes[lang]}>{t("home.allNotes")}</a>
         </div>
         <ul class="note-list">
           {notes.map((n) => (

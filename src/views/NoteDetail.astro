@@ -19,13 +19,13 @@ const altHref = hasTranslation ? notePath(other, slugOf(note.id)) : routes.notes
 <Base lang={lang} title={note.data.title} description={note.data.description} altHref={altHref} ogType="article">
   <article class="container page narrow">
     <nav class="breadcrumb" aria-label="Breadcrumb">
-      <a href={routes.notes[lang]}>← {t("notes.back")}</a>
+      <a href={routes.notes[lang]}>{t("notes.back")}</a>
     </nav>
     <header class="page-head">
       <h1>{note.data.title}</h1>
       <p class="note-meta">
-        <time datetime={note.data.date.toISOString()}>{formatDate(note.data.date, lang)}</time>
-        · {readingTime(note)} {t("notes.minutes")}
+        <time datetime={note.data.date.toISOString()}>{formatDate(note.data.date, lang)}</time>,{" "}
+        {readingTime(note)} {t("notes.minutes")}
       </p>
     </header>
     <div class="prose">

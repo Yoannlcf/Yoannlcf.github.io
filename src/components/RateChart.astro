@@ -1,13 +1,14 @@
 ---
-// Mini-graphique du taux de dépôt de la BCE (vraies décisions de politique
-// monétaire, données du projet 1). Le tracé est calculé ici, au build :
-// le visiteur ne reçoit qu'un SVG, sans bibliothèque de graphiques.
-import { type Lang } from "../i18n/ui";
+// Page du projet BCE : le taux de dépôt de la BCE (vraies décisions
+// de politique monétaire, la donnée du projet 1). Le tracé est calculé ici, au
+// build : le visiteur ne reçoit qu'un SVG et quelques étiquettes en HTML.
+import { type Lang, projectPath } from "../i18n/ui";
 
 interface Props {
   lang: Lang;
+  link?: boolean; // lien vers la page du projet (inutile sur cette page)
 }
-const { lang } = Astro.props;
+const { lang, link = true } = Astro.props;
 const fr = lang === "fr";
 
 // [date d'effet, taux en %]
@@ -26,56 +27,67 @@ const decisions: [string, number][] = [
 ];
 const end = "2026-12-01";
 
-const W = 420, H = 150, PAD_X = 8, PAD_TOP = 14, PAD_BOTTOM = 22;
+// Repère du dessin : 1000 × 300 unités, étiré en largeur pour remplir l'espace
+const W = 1000, H = 300;
 const t0 = Date.parse(decisions[0][0]);
 const t1 = Date.parse(end);
-const yMin = 1.75, yMax = 4.25;
-const x = (d: string) => PAD_X + ((Date.parse(d) - t0) / (t1 - t0)) * (W - 2 * PAD_X);
-const y = (r: number) => PAD_TOP + ((yMax - r) / (yMax - yMin)) * (H - PAD_TOP - PAD_BOTTOM);
+const yMin = 1.5, yMax = 4.5;
+const x = (d: string) => ((Date.parse(d) - t0) / (t1 - t0)) * W;
+const y = (r: number) => ((yMax - r) / (yMax - yMin)) * H;
+const pct = (v: number, total: number) => `${((v / total) * 100).toFixed(2)}%`;
 
-// Courbe « en escalier » : horizontale jusqu'à la décision suivante, puis verticale
-let path = `M ${x(decisions[0][0]).toFixed(1)} ${y(decisions[0][1]).toFixed(1)}`;
+// Courbe en escalier : horizontale jusqu'à la décision suivante, puis verticale
+let path = `M 0 ${y(decisions[0][1]).toFixed(1)}`;
 for (let i = 1; i < decisions.length; i++) {
   const [d, r] = decisions[i];
   path += ` H ${x(d).toFixed(1)} V ${y(r).toFixed(1)}`;
 }
-path += ` H ${x(end).toFixed(1)}`;
-const area = `${path} V ${H - PAD_BOTTOM} H ${PAD_X} Z`;
+path += ` H ${W}`;
+const area = `${path} V ${H} H 0 Z`;
 
-const years = ["2024-01-01", "2025-01-01", "2026-01-01"];
 const fmt = (r: number) => (fr ? r.toFixed(2).replace(".", ",") + " %" : r.toFixed(2) + "%");
-const last = decisions[decisions.length - 1][1];
+const notes = [
+  { at: decisions[0], align: "start", text: fr ? `${fmt(4)} début 2024` : `${fmt(4)} in early 2024` },
+  { at: decisions[8], align: "start", text: fr ? `${fmt(2)} en juin 2025, après huit baisses` : `${fmt(2)} in June 2025, after eight cuts` },
+  { at: decisions[10], align: "end", text: fr ? `${fmt(2.5)} depuis septembre 2026` : `${fmt(2.5)} since September 2026` },
+];
+const years = ["2024", "2025", "2026"];
 ---
 
-<figure class="rate-card">
-  <div class="rate-head">
-    <div>
-      <p class="rate-label">{fr ? "Taux de dépôt BCE" : "ECB deposit rate"}</p>
-      <p class="rate-value">{fmt(last)}</p>
-    </div>
-    <p class="rate-change">
-      <span>{fr ? "8 baisses, puis 2 hausses" : "8 cuts, then 2 hikes"}</span>
-      <span class="rate-period">2024 → 2026</span>
-    </p>
+<figure class="rate">
+  <div class="rate-plot">
+    <svg viewBox={`0 0 ${W} ${H}`} preserveAspectRatio="none" aria-hidden="true" focusable="false">
+      <defs>
+        <linearGradient id="rate-fill" x1="0" x2="0" y1="0" y2="1">
+          <stop offset="0" class="rate-fill-top"></stop>
+          <stop offset="1" class="rate-fill-bottom"></stop>
+        </linearGradient>
+      </defs>
+      {[2, 3, 4].map((r) => <line class="rate-grid" x1="0" x2={W} y1={y(r)} y2={y(r)} />)}
+      <path class="rate-area" d={area} fill="url(#rate-fill)"></path>
+      <path class="rate-line" d={path} pathLength="1"></path>
+    </svg>
+    {[2, 3, 4].map((r) => (
+      <span class="rate-tick" style={`top:${pct(y(r), H)}`} aria-hidden="true">{fr ? `${r} %` : `${r}%`}</span>
+    ))}
+    {notes.map((n) => (
+      <span
+        class:list={["rate-note", `rate-note-${n.align}`]}
+        style={`left:${pct(x(n.at[0]), W)};top:${pct(y(n.at[1]), H)}`}
+        aria-hidden="true"
+      >
+        {n.text}
+      </span>
+    ))}
   </div>
-  <svg viewBox={`0 0 ${W} ${H}`} role="img" aria-labelledby="rate-desc" preserveAspectRatio="none">
-    <desc id="rate-desc">
-      {fr
-        ? "Le taux de dépôt de la BCE passe de 4 % en 2024 à 2 % en juin 2025 après huit baisses, puis remonte à 2,50 % en septembre 2026."
-        : "The ECB deposit rate falls from 4% in 2024 to 2% in June 2025 after eight cuts, then rises back to 2.50% in September 2026."}
-    </desc>
-    <defs>
-      <linearGradient id="rate-fill" x1="0" x2="0" y1="0" y2="1">
-        <stop offset="0" stop-color="currentColor" stop-opacity="0.28"></stop>
-        <stop offset="1" stop-color="currentColor" stop-opacity="0"></stop>
-      </linearGradient>
-    </defs>
-    {[2, 3, 4].map((r) => <line class="rate-grid" x1={PAD_X} x2={W - PAD_X} y1={y(r)} y2={y(r)} />)}
-    {[2, 3, 4].map((r) => <text class="rate-axis" x={W - PAD_X} y={y(r) - 4} text-anchor="end">{r}%</text>)}
-    {years.map((d) => <text class="rate-axis" x={x(d) + 2} y={H - 6}>{d.slice(0, 4)}</text>)}
-    <path class="rate-area" d={area} fill="url(#rate-fill)"></path>
-    <path class="rate-line" d={path} pathLength="1"></path>
-    <circle class="rate-dot" cx={x(end)} cy={y(last)} r="4"></circle>
-  </svg>
-  <figcaption class="rate-source">{fr ? "Source : BCE, données collectées par mon pipeline" : "Source: ECB, data collected by my pipeline"}</figcaption>
+  <div class="rate-years" aria-hidden="true">
+    {years.map((yr) => <span style={`left:${pct(x(`${yr}-01-01`), W)}`}>{yr}</span>)}
+  </div>
+  <figcaption>
+    {fr
+      ? "Taux de dépôt de la Banque centrale européenne, collecté chaque jour ouvré par mon pipeline : 4 % début 2024, huit baisses jusqu'à 2 % en juin 2025, puis deux hausses jusqu'à 2,50 % en septembre 2026."
+      : "European Central Bank deposit rate, collected every working day by my pipeline: 4% in early 2024, eight cuts down to 2% in June 2025, then two hikes up to 2.50% in September 2026."}
+    {link && " "}
+    {link && <a href={projectPath(lang, "ecb-rates-pipeline")}>{fr ? "Voir comment le pipeline est construit" : "See how the pipeline is built"}</a>}
+  </figcaption>
 </figure>

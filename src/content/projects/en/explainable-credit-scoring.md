@@ -36,9 +36,9 @@ coverAlt: "What drives the predicted risk (SHAP values on the test set): last mo
 
 ### Project status
 
-- ✅ **V1 complete**: data, quality checks, two models, calibration, decision threshold, MLflow tracking, SHAP explanations, FastAPI and a Docker image. The whole pipeline reruns with one command, and 55 tests run in CI on every push.
-- ✅ **V2**: fairness audit (sex, age), drift monitoring (PSI), MLflow model registry with a champion / challenger rule, and a **live demo** where you score a client and read the reasons behind the decision.
-- ✅ **Technical documentation**: 23 pages in LaTeX (in French) covering the architecture, choices, results, limits and pitfalls.
+- **V1 complete**: data, quality checks, two models, calibration, decision threshold, MLflow tracking, SHAP explanations, FastAPI and a Docker image. The whole pipeline reruns with one command, and 55 tests run in CI on every push.
+- **V2**: fairness audit (sex, age), drift monitoring (PSI), MLflow model registry with a champion / challenger rule, and a **live demo** where you score a client and read the reasons behind the decision.
+- **Technical documentation**: 23 pages in LaTeX (in French) covering the architecture, choices, results, limits and pitfalls.
 
 ### Technical choices
 

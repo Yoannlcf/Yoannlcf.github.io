@@ -1,22 +1,46 @@
 ---
-// Schéma d'architecture généré à partir du champ `architecture` du Markdown :
-// une suite d'étapes reliées par des flèches. HTML et CSS seulement,
-// donc lisible par un lecteur d'écran et sans JavaScript.
+// Schéma d'architecture généré à partir du champ `architecture` du Markdown,
+// dessiné comme le plan d'une puce : chaque étape est un bloc, reliée à la
+// suivante par une piste en cuivre. Les blocs serpentent sur des rangées de
+// trois (gauche → droite, puis droite → gauche). HTML et CSS seulement :
+// lisible par un lecteur d'écran, sans JavaScript.
 interface Props {
   steps: { step: string; tool: string }[];
   label: string;
+  title?: string; // inscription en haut du cadre (ex. nom du dépôt)
+  status?: string; // inscription à droite (ex. « 29 s, PASS »)
 }
-const { steps, label } = Astro.props;
+const { steps, label, title, status } = Astro.props;
+const COLS = 3;
+
+const cells = steps.map((s, i) => {
+  const row = Math.floor(i / COLS);
+  const pos = i % COLS;
+  const col = row % 2 === 0 ? pos + 1 : COLS - pos;
+  const last = i === steps.length - 1;
+  // Direction de la piste vers l'étape suivante
+  const dir = last ? "none" : pos === COLS - 1 ? "down" : row % 2 === 0 ? "right" : "left";
+  return { ...s, row: row + 1, col, dir, i };
+});
 ---
 
-<ol class="architecture" aria-label={label}>
+<div class="die">
   {
-    steps.map((s, i) => (
-      <li class="arch-step">
-        <span class="arch-index" aria-hidden="true">{i + 1}</span>
-        <span class="arch-name">{s.step}</span>
-        <span class="arch-tool">{s.tool}</span>
-      </li>
-    ))
+    (title || status) && (
+      <p class="die-label" aria-hidden="true">
+        <span>{title}</span>
+        <span>{status}</span>
+      </p>
+    )
   }
-</ol>
+  <ol class="architecture" aria-label={label}>
+    {
+      cells.map((c) => (
+        <li class="arch-step" data-dir={c.dir} style={`--r:${c.row};--c:${c.col};--i:${c.i}`}>
+          <span class="arch-name">{c.step}</span>
+          <span class="arch-tool">{c.tool}</span>
+        </li>
+      ))
+    }
+  </ol>
+</div>
