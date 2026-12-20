@@ -29,6 +29,7 @@ results:
 links:
   code: "https://github.com/Yoannlcf/cac40-annual-reports-rag"
   demo: "https://cac40-rag-yoann.streamlit.app/"
+  doc: "/docs/cac40-rag-documentation.pdf"
 ---
 
 ### Où en est le projet
