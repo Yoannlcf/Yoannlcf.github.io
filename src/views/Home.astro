@@ -15,7 +15,7 @@ const t = useTranslations(lang);
 const other: Lang = lang === "fr" ? "en" : "fr";
 const fr = lang === "fr";
 
-const featured = (await getProjects(lang)).filter((p) => p.data.featured).slice(0, 2);
+const featured = (await getProjects(lang)).filter((p) => p.data.featured).slice(0, 3);
 const notes = (await getNotes(lang)).slice(0, 3);
 const cvHref = SITE.cvAvailable ? SITE.cvPath : routes.cv[lang];
 
