@@ -7,7 +7,10 @@
      l'image principale de l'accueil.
    - Typo : Archivo (axe de largeur). Le nom en large, le texte en normal.
      Police à chasse fixe seulement pour le code et les noms d'outils.
-   - Un seul moment animé : le courant qui parcourt le circuit au chargement.
+   - Mouvement sobre et utile, jamais décoratif : le circuit se trace et
+     le courant le parcourt, les blocs apparaissent quand on les atteint,
+     les pages et les thèmes se fondent. Tout est coupé si le système
+     demande de réduire les mouvements (voir la fin du fichier).
    ========================================================= */
 
 [data-theme="dark"],
@@ -453,6 +456,10 @@ main:focus {
   animation: fade-in 0.6s 1.6s ease-out both;
 }
 
+.motion-ok .rate:not(.is-visible) :is(svg, .rate-area, .rate-note) {
+  animation-play-state: paused;
+}
+
 .rate-note-start {
   margin-left: 0.5rem;
 }
@@ -517,6 +524,33 @@ main:focus {
 
 .project:hover {
   border-color: var(--accent);
+}
+
+/* Survol : la carte monte légèrement et le liseré irisé s'allume en haut */
+.project::before {
+  content: "";
+  position: absolute;
+  inset: -1px -1px auto;
+  z-index: 1;
+  height: 3px;
+  background: var(--film);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.15s ease-out;
+}
+
+@media (hover: hover) {
+  .project {
+    transition: transform 0.15s ease-out, border-color 0.15s ease-out;
+  }
+
+  .project:hover {
+    transform: translateY(-2px);
+  }
+
+  .project:hover::before {
+    opacity: 1;
+  }
 }
 
 .project:has(.project-link:focus-visible) {
@@ -874,24 +908,64 @@ main:focus {
   overflow-wrap: anywhere;
 }
 
-/* Le seul moment animé : le courant passe d'un bloc à l'autre, une fois */
+/* Le circuit se trace : chaque bloc s'allume quand le courant l'atteint,
+   puis la piste se dessine vers le bloc suivant et le via apparaît au
+   passage. Une étape toutes les --pitch secondes. */
+.die {
+  --pitch: 0.42s;
+}
+
 @keyframes current {
   0% { border-color: var(--rule-strong); box-shadow: none; }
   35% { border-color: var(--accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 22%, transparent); }
   100% { border-color: var(--rule-strong); box-shadow: none; }
 }
 
-@keyframes trace-in {
-  from { opacity: 0.15; }
-  to { opacity: 1; }
+@keyframes trace-x {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+@keyframes trace-y {
+  from { transform: scaleY(0); }
+  to { transform: scaleY(1); }
+}
+
+@keyframes via-in {
+  from { opacity: 0; transform: scale(0.3); }
+  to { opacity: 1; transform: scale(1); }
 }
 
 .arch-step {
-  animation: current 0.9s calc(0.25s + var(--i) * 0.28s) cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: current 0.9s calc(0.2s + var(--i) * var(--pitch)) cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 .arch-step::after {
-  animation: trace-in 0.5s calc(0.5s + var(--i) * 0.28s) ease-out both;
+  animation: trace-x 0.26s calc(0.4s + var(--i) * var(--pitch)) cubic-bezier(0.45, 0, 0.55, 1) both;
+}
+
+.arch-step[data-dir="right"]::after {
+  transform-origin: left center;
+}
+
+.arch-step[data-dir="left"]::after {
+  transform-origin: right center;
+}
+
+.arch-step[data-dir="down"]::after {
+  transform-origin: center top;
+  animation-name: trace-y;
+}
+
+.arch-step::before {
+  animation: via-in 0.2s calc(0.5s + var(--i) * var(--pitch)) ease-out both;
+}
+
+/* Tant que le schéma n'est pas à l'écran, le courant attend */
+.motion-ok .die:not(.is-visible) .arch-step,
+.motion-ok .die:not(.is-visible) .arch-step::before,
+.motion-ok .die:not(.is-visible) .arch-step::after {
+  animation-play-state: paused;
 }
 
 /* Console du vrai run Prefect (page du projet BCE) */
@@ -1275,6 +1349,8 @@ main:focus {
     inset: 100% auto auto 1.4rem;
     width: 2px;
     height: var(--gap);
+    transform-origin: center top;
+    animation-name: trace-y;
   }
 
   .arch-step:not([data-dir="none"])::before {
@@ -1343,6 +1419,70 @@ main:focus {
     grid-template-columns: 1fr;
     gap: 0.1rem;
   }
+}
+
+/* ---------- Mouvement ---------- */
+/* Entrée de l'accueil : nom, liseré, accroche, puis boutons, une fois */
+@keyframes rise {
+  from { opacity: 0; translate: 0 8px; }
+  to { opacity: 1; translate: 0 0; }
+}
+
+@keyframes film-in {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+.hero-text > * {
+  animation: rise 0.5s calc(var(--d, 0) * 1ms) cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.hero-text > :nth-child(2) { --d: 60; }
+.hero-text > :nth-child(3) { --d: 120; }
+.hero-text > :nth-child(4) { --d: 170; }
+.hero-text > :nth-child(5) { --d: 220; }
+.hero-text > :nth-child(6) { --d: 270; }
+
+.hero-text > .film {
+  transform-origin: left center;
+  animation: film-in 0.6s 0.06s cubic-bezier(0.65, 0, 0.35, 1) both;
+}
+
+/* Apparition au défilement : seulement quand le JavaScript a vérifié
+   qu'on peut animer (classe motion-ok posée dans Base.astro) */
+.motion-ok [data-reveal]:not(.is-visible) {
+  opacity: 0;
+}
+
+.motion-ok [data-reveal].is-visible {
+  animation: rise 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+/* Transitions entre pages (Chrome, Edge, Safari ; les autres changent
+   de page normalement). L'en-tête ne bouge pas, le reste se fond. */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+}
+
+.site-header {
+  view-transition-name: site-header;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.22s;
+}
+
+/* Changement de thème : un fondu un peu plus long, en-tête compris */
+.theme-switching .site-header {
+  view-transition-name: none;
+}
+
+.theme-switching::view-transition-old(root),
+.theme-switching::view-transition-new(root) {
+  animation-duration: 0.35s;
 }
 
 @media (prefers-reduced-motion: reduce) {

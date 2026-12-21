@@ -19,7 +19,7 @@ const notes = await getNotes(lang);
       <p class="lead">{t("notes.intro")}</p>
     </header>
     {notes.length === 0 && <p>{t("notes.empty")}</p>}
-    <ul class="note-index">
+    <ul class="note-index" data-reveal>
       {
         notes.map((n) => (
           <li>

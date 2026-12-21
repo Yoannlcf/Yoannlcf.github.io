@@ -21,7 +21,7 @@ const Heading = `h${headingLevel}` as "h2" | "h3";
 const lead = results[0];
 ---
 
-<article class:list={["project", { "project-flip": flip, "project-no-cover": !cover }]}>
+<article class:list={["project", { "project-flip": flip, "project-no-cover": !cover }]} data-reveal>
   {
     cover && (
       <div class="project-media">

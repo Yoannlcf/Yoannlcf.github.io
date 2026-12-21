@@ -85,7 +85,7 @@ const facts = [
   </section>
 
   <section class="section container" aria-labelledby="featured-title">
-    <div class="section-head">
+    <div class="section-head" data-reveal>
       <h2 id="featured-title">{t("home.featured")}</h2>
       <a href={routes.projects[lang]}>{t("home.allProjects")}</a>
     </div>
@@ -97,7 +97,7 @@ const facts = [
   {
     notes.length > 0 && (
       <section class="section container" aria-labelledby="notes-title">
-        <div class="section-head">
+        <div class="section-head" data-reveal>
           <h2 id="notes-title">{notes.length > 1 ? t("home.latestNotes") : t("home.latestNote")}</h2>
           <a href={routes.notes[lang]}>{t("home.allNotes")}</a>
         </div>

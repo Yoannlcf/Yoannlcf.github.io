@@ -57,10 +57,19 @@ const isCurrent = (href: string) => path.startsWith(href);
   const root = document.documentElement;
   const sync = () => button?.setAttribute("aria-pressed", String(root.dataset.theme === "dark"));
   sync();
-  button?.addEventListener("click", () => {
+  const apply = () => {
     const next = root.dataset.theme === "dark" ? "light" : "dark";
     root.dataset.theme = next;
     localStorage.setItem("theme", next);
     sync();
+  };
+  button?.addEventListener("click", () => {
+    // Fondu entre les deux thèmes quand le navigateur sait le faire
+    // (View Transitions), changement direct sinon ou si l'on réduit les mouvements
+    const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (!document.startViewTransition || calm) return apply();
+    root.classList.add("theme-switching");
+    const transition = document.startViewTransition(apply);
+    transition.finished.finally(() => root.classList.remove("theme-switching"));
   });
 </script>

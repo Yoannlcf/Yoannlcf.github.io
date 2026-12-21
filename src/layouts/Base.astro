@@ -68,6 +68,12 @@ const enUrl = lang === "en" ? canonical : altUrl;
         // Sombre par défaut ; le bouton permet de passer en clair (choix mémorisé)
         const dark = saved ? saved === "dark" : true;
         document.documentElement.dataset.theme = dark ? "dark" : "light";
+        // Animations d'apparition seulement si le JavaScript tourne et que
+        // le système ne demande pas de réduire les mouvements. Sans ça,
+        // tout le contenu reste visible d'emblée.
+        if (matchMedia("(prefers-reduced-motion: no-preference)").matches && "IntersectionObserver" in window) {
+          document.documentElement.classList.add("motion-ok");
+        }
       })();
     </script>
   </head>
@@ -78,5 +84,26 @@ const enUrl = lang === "en" ? canonical : altUrl;
       <slot />
     </main>
     <Footer lang={lang} />
+
+    <script>
+      // Apparition au défilement : chaque bloc marqué data-reveal (et chaque
+      // schéma de puce) reçoit la classe is-visible quand il entre à l'écran,
+      // une seule fois. Le CSS fait le reste.
+      const root = document.documentElement;
+      if (root.classList.contains("motion-ok")) {
+        const observer = new IntersectionObserver(
+          (entries) => {
+            for (const entry of entries) {
+              // Un bloc déjà dépassé (saut par une ancre) s'affiche sans attendre
+              if (!entry.isIntersecting && entry.boundingClientRect.top > 0) continue;
+              entry.target.classList.add("is-visible");
+              observer.unobserve(entry.target);
+            }
+          },
+          { rootMargin: "0px 0px -10% 0px" },
+        );
+        document.querySelectorAll("[data-reveal], .die, .rate").forEach((el) => observer.observe(el));
+      }
+    </script>
   </body>
 </html>
