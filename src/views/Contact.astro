@@ -1,6 +1,7 @@
 ---
 import Base from "../layouts/Base.astro";
 import { SITE } from "../consts";
+import ContactForm from "../components/ContactForm.astro";
 import { type Lang, routes, useTranslations } from "../i18n/ui";
 
 interface Props {
@@ -32,5 +33,13 @@ const other: Lang = lang === "fr" ? "en" : "fr";
       </li>
     </ul>
     <p class="note-meta">{t("contact.availability")}</p>
+    {
+      SITE.web3formsKey && (
+        <section class="contact-form-section" aria-labelledby="form-title">
+          <h2 id="form-title">{t("contact.formTitle")}</h2>
+          <ContactForm lang={lang} />
+        </section>
+      )
+    }
   </div>
 </Base>

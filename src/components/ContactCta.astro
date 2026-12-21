@@ -1,7 +1,9 @@
 ---
 // Bloc de fin de page : ce que je cherche, un bouton pour m'écrire et,
-// sur une page projet, un lien vers le projet suivant.
+// sur une page projet, un lien vers le projet suivant. Le formulaire de
+// contact s'affiche à droite dès que la clé Web3Forms est renseignée.
 import { SITE } from "../consts";
+import ContactForm from "./ContactForm.astro";
 import { type Lang, useTranslations } from "../i18n/ui";
 
 interface Props {
@@ -12,17 +14,20 @@ const { lang, next } = Astro.props;
 const t = useTranslations(lang);
 ---
 
-<section class="cta" aria-labelledby="cta-title" data-reveal>
-  <h2 id="cta-title">{t("cta.title")}</h2>
-  <p>{t("cta.text")}</p>
-  <div class="actions">
-    <a class="btn btn-primary" href={`mailto:${SITE.email}`}>{t("cta.mail")}</a>
-    {
-      next && (
-        <a class="btn" href={next.href}>
-          {t("cta.next")} : {next.title}
-        </a>
-      )
-    }
+<section class:list={["cta", { "cta-with-form": SITE.web3formsKey }]} aria-labelledby="cta-title" data-reveal>
+  <div class="cta-text">
+    <h2 id="cta-title">{t("cta.title")}</h2>
+    <p>{t("cta.text")}</p>
+    <div class="actions">
+      <a class:list={["btn", { "btn-primary": !SITE.web3formsKey }]} href={`mailto:${SITE.email}`}>{t("cta.mail")}</a>
+      {
+        next && (
+          <a class="btn" href={next.href}>
+            {t("cta.next")} : {next.title}
+          </a>
+        )
+      }
+    </div>
   </div>
+  <ContactForm lang={lang} />
 </section>

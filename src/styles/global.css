@@ -1247,6 +1247,115 @@ main:focus {
   color: var(--muted);
 }
 
+/* Avec le formulaire : texte à gauche, formulaire à droite */
+.cta-with-form {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  gap: 2rem clamp(2rem, 5vw, 3.5rem);
+  align-items: start;
+}
+
+/* ---------- Formulaire de contact ---------- */
+.contact-form {
+  display: grid;
+  gap: 1rem;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.form-field {
+  display: grid;
+  gap: 0.35rem;
+}
+
+.form-field label {
+  font-size: var(--step--1);
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.form-field input,
+.form-field textarea {
+  width: 100%;
+  padding: 0.7rem 0.8rem;
+  border: 1px solid var(--rule-strong);
+  border-radius: var(--radius);
+  background: var(--bg);
+  color: var(--text);
+  font: inherit;
+  transition: border-color 0.15s ease-out;
+}
+
+.form-field textarea {
+  min-height: 8rem;
+  resize: vertical;
+}
+
+.form-field input:hover,
+.form-field textarea:hover {
+  border-color: var(--muted);
+}
+
+.form-field input:focus-visible,
+.form-field textarea:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+  border-color: var(--accent);
+}
+
+.form-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.25rem;
+}
+
+.form-actions .btn {
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.form-actions .btn:disabled {
+  opacity: 0.7;
+  cursor: progress;
+}
+
+.cta .form-status,
+.form-status {
+  max-width: none;
+  margin: 0;
+  font-size: var(--step--1);
+  color: var(--muted);
+}
+
+.form-status[data-state="ok"] {
+  color: var(--ok);
+  font-weight: 600;
+}
+
+.form-status[data-state="error"] {
+  color: var(--text);
+}
+
+/* Piège à robots : hors de l'écran, mais présent dans le formulaire */
+.form-trap {
+  position: absolute;
+  left: -9999px;
+}
+
+.contact-form-section {
+  margin-top: 2.5rem;
+}
+
+.contact-form-section h2 {
+  margin-bottom: 1.25rem;
+}
+
 .demo-note {
   margin-top: 0.75rem;
   font-size: var(--step--1);
@@ -1286,7 +1395,8 @@ main:focus {
 }
 
 @media (max-width: 960px) {
-  .hero {
+  .hero,
+  .cta-with-form {
     grid-template-columns: 1fr;
   }
 }
@@ -1357,7 +1467,8 @@ main:focus {
     inset: calc(100% + var(--gap) / 2 - 4.5px) auto auto calc(1.4rem - 3.5px);
   }
 
-  .facts {
+  .facts,
+  .form-row {
     grid-template-columns: 1fr;
   }
 

@@ -1,0 +1,91 @@
+---
+// Formulaire de contact. GitHub Pages n'a pas de serveur : les messages
+// passent par Web3Forms, qui les transfère par mail. Avec JavaScript, l'envoi
+// se fait sans quitter la page et le résultat s'affiche sous le bouton ;
+// sans JavaScript, le formulaire est envoyé normalement à Web3Forms.
+import { SITE } from "../consts";
+import { type Lang, useTranslations } from "../i18n/ui";
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = useTranslations(lang);
+const errorText = `${t("form.error")} ${SITE.email}.`;
+---
+
+{
+  SITE.web3formsKey && (
+    <form
+      class="contact-form"
+      action="https://api.web3forms.com/submit"
+      method="POST"
+      data-success={t("form.success")}
+      data-error={errorText}
+      data-sending={t("form.sending")}
+    >
+      <input type="hidden" name="access_key" value={SITE.web3formsKey} />
+      <input type="hidden" name="subject" value={t("form.subject")} />
+      <input type="hidden" name="from_name" value="Portfolio" />
+      {/* Piège à robots : caché aux humains, les robots le cochent */}
+      <input type="checkbox" name="botcheck" class="form-trap" tabindex="-1" autocomplete="off" aria-hidden="true" />
+
+      <div class="form-row">
+        <div class="form-field">
+          <label for="cf-name">{t("form.name")}</label>
+          <input id="cf-name" name="name" type="text" autocomplete="name" required maxlength="100" />
+        </div>
+        <div class="form-field">
+          <label for="cf-email">{t("form.email")}</label>
+          <input id="cf-email" name="email" type="email" autocomplete="email" required maxlength="200" />
+        </div>
+      </div>
+      <div class="form-field">
+        <label for="cf-company">{t("form.company")}</label>
+        <input id="cf-company" name="company" type="text" autocomplete="organization" maxlength="100" />
+      </div>
+      <div class="form-field">
+        <label for="cf-message">{t("form.message")}</label>
+        <textarea id="cf-message" name="message" rows="5" required maxlength="5000"></textarea>
+      </div>
+      <div class="form-actions">
+        <button class="btn btn-primary" type="submit">{t("form.send")}</button>
+        <p class="form-status" role="status" aria-live="polite"></p>
+      </div>
+    </form>
+  )
+}
+
+<script>
+  // Envoi sans rechargement : on garde la page, on affiche le résultat
+  for (const form of document.querySelectorAll<HTMLFormElement>(".contact-form")) {
+    const status = form.querySelector<HTMLElement>(".form-status")!;
+    const button = form.querySelector<HTMLButtonElement>("button[type=submit]")!;
+    const label = button.textContent;
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      button.disabled = true;
+      button.textContent = form.dataset.sending ?? label;
+      status.textContent = "";
+      status.dataset.state = "";
+      try {
+        const response = await fetch(form.action, {
+          method: "POST",
+          headers: { Accept: "application/json" },
+          body: new FormData(form),
+        });
+        const result = await response.json();
+        if (!response.ok || !result.success) throw new Error(result.message);
+        form.reset();
+        status.textContent = form.dataset.success ?? "";
+        status.dataset.state = "ok";
+      } catch {
+        status.textContent = form.dataset.error ?? "";
+        status.dataset.state = "error";
+      } finally {
+        button.disabled = false;
+        button.textContent = label;
+      }
+    });
+  }
+</script>
