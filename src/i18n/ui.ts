@@ -19,7 +19,7 @@ export type RouteKey = keyof typeof routes;
 export const ui = {
   fr: {
     "site.description":
-      "Étudiant ingénieur à l'EFREI Paris, je cherche une alternance Data Engineer en banque ou assurance dès septembre 2027. Pipelines de données, dbt, Docker, Prefect, ML.",
+      "Étudiant ingénieur à l'EFREI Paris, je cherche une alternance Data Engineer de 24 mois en banque, assurance ou finance dès septembre 2027. Python, SQL, dbt, Docker.",
     "nav.skip": "Aller au contenu",
     "nav.projects": "Projets",
     "nav.notes": "Notes",
@@ -31,14 +31,17 @@ export const ui = {
     "lang.switch": "English version",
     "lang.label": "EN",
 
+    "home.title": "Alternance Data Engineer 2027",
     "home.kicker": "Alternance Data Engineer · septembre 2027",
     "home.tagline": "Futur Data Engineer, alternance dès septembre 2027",
     "home.intro":
-      "Étudiant ingénieur à l'EFREI Paris (ING1), après un BUT Informatique et une année d'échange au Canada. Je construis des pipelines de données de bout en bout sur des données financières réelles, testés, documentés et en ligne. Je vise un grand groupe de la banque ou de l'assurance.",
+      "Étudiant ingénieur à l'EFREI Paris (ING1), après un BUT Informatique, un Bachelor obtenu au Canada et un stage chez BNP Paribas CIB. Je construis des projets data de bout en bout sur des données financières réelles, testés, documentés et en ligne.",
     "home.facts.school": "EFREI Paris, ING1",
     "home.facts.target": "Data Engineer en alternance",
     "home.facts.sector": "Banque, assurance, finance",
-    "home.facts.start": "Septembre 2027",
+    "home.facts.contract": "24 mois, dès septembre 2027",
+    "home.facts.rhythm": "3 jours entreprise, 2 jours école",
+    "home.facts.place": "Paris, Île-de-France",
     "home.featured": "Projets phares",
     "home.allProjects": "Tous les projets",
     "home.latestNotes": "Dernières notes",
@@ -48,7 +51,7 @@ export const ui = {
     "home.cta.contact": "Me contacter",
     "home.latestNote": "Note technique",
     "cta.title": "Je cherche une alternance Data Engineer à partir de septembre 2027.",
-    "cta.text": "Un poste dans la banque, l'assurance ou la finance vous intéresse pour ce profil ? Écrivez-moi, je réponds rapidement.",
+    "cta.text": "Vous recrutez dans la banque, l'assurance ou la finance ? Écrivez-moi, je réponds rapidement.",
     "cta.mail": "M'écrire",
     "cta.next": "Projet suivant",
     "form.name": "Nom",
@@ -60,7 +63,12 @@ export const ui = {
     "form.subject": "Nouveau message depuis le portfolio",
     "form.success": "Merci, votre message est bien parti. Je vous réponds rapidement.",
     "form.error": "L'envoi n'a pas fonctionné. Vous pouvez m'écrire directement à",
-    "project.demoNote": "La démo est hébergée gratuitement : elle peut mettre une trentaine de secondes à démarrer.",
+    "form.privacy":
+      "Ce formulaire passe par Web3Forms, qui me transmet votre message par e-mail. Je l'utilise uniquement pour vous répondre.",
+    "project.demoNote":
+      "La démo est hébergée gratuitement et se met en veille quand personne ne l'utilise : la première page peut mettre environ une minute à s'afficher.",
+    "project.demoNoteStreamlit":
+      "La démo est hébergée gratuitement et se met en veille quand personne ne l'utilise. Si le bouton «\u00a0Yes, get this app back up!\u00a0» s'affiche, cliquez dessus et patientez environ une minute.",
     "arch.steps": "étapes",
     "theme.dark": "Thème sombre",
     "home.cta.linkedin": "LinkedIn",
@@ -90,7 +98,9 @@ export const ui = {
     "notes.minutes": "min de lecture",
 
     "bg.title": "Parcours et compétences",
+    "bg.experience": "Expérience",
     "bg.education": "Formation",
+    "bg.certifications": "Certifications",
     "bg.skills": "Compétences",
     "bg.languages": "Langues",
 
@@ -106,11 +116,13 @@ export const ui = {
 
     "contact.title": "Contact",
     "contact.intro":
-      "Je cherche une alternance Data Engineer à partir de septembre 2027, de préférence dans un grand groupe de la banque ou de l'assurance. Le plus simple est de m'écrire par mail ou sur LinkedIn.",
+      "Je cherche une alternance Data Engineer à partir de septembre 2027, dans la banque, l'assurance ou la finance. Le plus simple est de m'écrire par mail ou sur LinkedIn.",
     "contact.email": "E-mail",
     "contact.linkedin": "LinkedIn",
     "contact.github": "GitHub",
     "contact.formTitle": "Envoyer un message",
+    "contact.contract":
+      "Contrat de 24 mois en Île-de-France. Rythme prévu la première année : 3 jours en entreprise et 2 jours à l'école.",
     "contact.availability":
       "De janvier à mai 2027, je suis en semestre à l'étranger en Malaisie (UTC+8) : disponible pour des entretiens en visio.",
 
@@ -121,7 +133,7 @@ export const ui = {
   },
   en: {
     "site.description":
-      "Engineering student at EFREI Paris looking for a data engineering apprenticeship in banking or insurance from September 2027. Data pipelines, dbt, Docker, Prefect, ML.",
+      "Engineering student at EFREI Paris looking for a 24-month data engineering apprenticeship in banking, insurance or finance from September 2027. Python, SQL, dbt.",
     "nav.skip": "Skip to content",
     "nav.projects": "Projects",
     "nav.notes": "Notes",
@@ -133,14 +145,17 @@ export const ui = {
     "lang.switch": "Version française",
     "lang.label": "FR",
 
+    "home.title": "Data Engineer apprenticeship 2027",
     "home.kicker": "Data engineering apprenticeship · September 2027",
     "home.tagline": "Future Data Engineer, apprenticeship from September 2027",
     "home.intro":
-      "Engineering student at EFREI Paris (first year of the master's-level programme), after a two-year computer science degree and an exchange year in Canada. I build end-to-end data pipelines on real financial data, tested, documented and deployed. I am aiming for a large banking or insurance group.",
+      "Engineering student at EFREI Paris (first year of the master's-level programme), after a three-year computer science degree (BUT), a bachelor's degree earned in Canada and an internship at BNP Paribas CIB. I build end-to-end data projects on real financial data, tested, documented and deployed.",
     "home.facts.school": "EFREI Paris, 1st year",
     "home.facts.target": "Data Engineer apprentice",
     "home.facts.sector": "Banking, insurance, finance",
-    "home.facts.start": "September 2027",
+    "home.facts.contract": "24 months from September 2027",
+    "home.facts.rhythm": "3 days at work, 2 days at school",
+    "home.facts.place": "Paris area, France",
     "home.featured": "Featured projects",
     "home.allProjects": "All projects",
     "home.latestNotes": "Latest notes",
@@ -162,7 +177,12 @@ export const ui = {
     "form.subject": "New message from the portfolio",
     "form.success": "Thank you, your message is on its way. I will get back to you soon.",
     "form.error": "Sending failed. You can email me directly at",
-    "project.demoNote": "The demo runs on a free host: it can take about thirty seconds to start.",
+    "form.privacy":
+      "This form goes through Web3Forms, which forwards your message to me by email. I only use it to reply to you.",
+    "project.demoNote":
+      "The demo runs on a free host and goes to sleep when nobody uses it: the first page can take about a minute to load.",
+    "project.demoNoteStreamlit":
+      "The demo runs on a free host and goes to sleep when nobody uses it. If you see the “Yes, get this app back up!” button, click it and wait about a minute.",
     "arch.steps": "steps",
     "theme.dark": "Dark theme",
     "home.cta.linkedin": "LinkedIn",
@@ -192,7 +212,9 @@ export const ui = {
     "notes.minutes": "min read",
 
     "bg.title": "Background and skills",
+    "bg.experience": "Experience",
     "bg.education": "Education",
+    "bg.certifications": "Certifications",
     "bg.skills": "Skills",
     "bg.languages": "Languages",
 
@@ -208,11 +230,13 @@ export const ui = {
 
     "contact.title": "Contact",
     "contact.intro":
-      "I am looking for a data engineering apprenticeship from September 2027, ideally in a large banking or insurance group. The easiest way to reach me is by email or on LinkedIn.",
+      "I am looking for a data engineering apprenticeship from September 2027, in banking, insurance or finance. The easiest way to reach me is by email or on LinkedIn.",
     "contact.email": "Email",
     "contact.linkedin": "LinkedIn",
     "contact.github": "GitHub",
     "contact.formTitle": "Send a message",
+    "contact.contract":
+      "24-month contract in the Paris area. Planned schedule for the first year: 3 days at the company and 2 days at school.",
     "contact.availability":
       "From January to May 2027 I am on a study semester in Malaysia (UTC+8) and available for video interviews.",
 

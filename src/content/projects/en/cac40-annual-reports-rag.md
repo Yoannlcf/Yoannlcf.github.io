@@ -4,7 +4,7 @@ summary: "A RAG system that answers questions in French about the 2025 annual re
 status: done
 order: 3
 featured: true
-problem: "A Universal Registration Document runs to 500-900 pages, and an analyst often needs a single figure from it. A RAG system first retrieves the right passages, then asks a language model to answer from them only and to cite its sources. Building it is not the hard part: proving that its answers are reliable is. The project covers the 2025 reports of BNP Paribas, AXA, TotalEnergies, LVMH and Safran (3,209 pages) and includes, from the start, an evaluation set of 29 questions, 3 of them traps whose answer is not in the reports."
+problem: "A Universal Registration Document runs to several hundred pages (492 to 936 in this project), and an analyst often needs a single figure from it. A RAG system first retrieves the right passages, then asks a language model to answer from them only and to cite its sources. Building it is not the hard part: proving that its answers are reliable is. The project covers the 2025 reports of BNP Paribas, AXA, TotalEnergies, LVMH and Safran (3,209 pages) and includes, from the start, an evaluation set of 29 questions, 3 of them traps whose answer is not in the reports."
 stack: ["Python", "PyMuPDF", "DuckDB", "BM25", "sentence-transformers", "Cross-encoder", "Claude API", "Pydantic", "Streamlit", "pytest", "GitHub Actions", "Docker"]
 architecture:
   - step: "Ingestion"
@@ -30,12 +30,15 @@ links:
   code: "https://github.com/Yoannlcf/cac40-annual-reports-rag"
   demo: "https://cac40-rag-yoann.streamlit.app/"
   doc: "/docs/cac40-rag-documentation.pdf"
+cover: "../../../assets/cac40-rag-demo.png"
+coverAlt: "The demo (in French): a question about BNP Paribas, the answer saved during the evaluation and the cited pages."
 ---
 
 ### Project status
 
 - **V1 done**: PDF ingestion, chunking, hybrid search, re-ranking, answers with citations, measured evaluation, Streamlit app, 52 tests in CI on every push, Docker image built by the CI.
 - **Online demo** with no API key: it shows the answers saved during the evaluation and the scores question by question. Live questions run locally or in Docker.
+- **Known limit**: the evaluation searches the report of the company in question, as the app does when you pick a company. Searching all five reports at once works, but I have not measured it yet.
 
 ### Technical choices
 

@@ -36,7 +36,7 @@ coverAlt: "Ce qui pousse le risque prédit (valeurs SHAP sur le jeu de test) : l
 
 ### Où en est le projet
 
-- **V1 terminée** : données, contrôles qualité, deux modèles, calibration, seuil de décision, suivi MLflow, explications SHAP, API FastAPI et image Docker. Tout le pipeline se relance en une commande, et 55 tests tournent dans la CI à chaque push.
+- **V1 terminée** : données, contrôles qualité, deux modèles, calibration, seuil de décision, suivi MLflow, explications SHAP, API FastAPI et image Docker. Tout le pipeline se relance en une commande, et 75 tests tournent dans la CI à chaque push.
 - **V2** : audit d'équité (sexe, âge), surveillance de la dérive (PSI), registre de modèles MLflow avec règle champion / challenger, et **démo en ligne** où l'on score un client et lit les raisons de la décision.
 - **Documentation technique** de 23 pages en LaTeX : architecture, choix, résultats, limites et pièges rencontrés.
 

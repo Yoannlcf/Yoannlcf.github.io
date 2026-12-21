@@ -1,10 +1,10 @@
 ---
 title: "ECB rates pipeline"
-summary: "An end-to-end data pipeline that collects euro exchange rates and the ECB policy rate every working day, checks them, transforms them with dbt and publishes them in an online dashboard."
+summary: "An end-to-end data pipeline that collects daily euro exchange rates and the ECB policy rate, checks them, transforms them with dbt and publishes them in an online dashboard."
 status: done
 order: 1
 featured: true
-problem: "European Central Bank data is public but raw: one API per dataset, different formats, days without quotes and no quality guarantee. I wanted a pipeline that fetches it on its own every working day, rejects suspicious data before transforming it, and produces clean, tested tables for analysis: exactly what a bank expects from a data pipeline."
+problem: "European Central Bank data is public but raw: one API per dataset, different formats, days without quotes and no quality guarantee. I wanted a pipeline that fetches it on its own, rejects suspicious data before transforming it, and produces clean, tested tables for analysis: exactly what a bank expects from a data pipeline."
 stack: ["Python", "SQL", "DuckDB", "dbt", "Prefect", "Docker", "pytest", "GitHub Actions", "Streamlit"]
 architecture:
   - step: "Extract"
@@ -19,7 +19,7 @@ architecture:
     tool: "Streamlit dashboard"
 orchestration:
   step: "Orchestrate"
-  tool: "Prefect (scheduled, retries)"
+  tool: "Prefect (automatic retries)"
 results:
   - value: "20"
     label: "automated data checks (6 SQL checks and 14 dbt tests)"
@@ -41,6 +41,7 @@ coverAlt: "The online dashboard: euro exchange rates rebased to 100, volatility 
 - **Quality checks before dbt.** In the Prefect flow, the 6 SQL checks (duplicates, nulls, negative rates, gaps longer than 5 days, moves above 5%, freshness) run before the transformation. If one fails, the flow stops: no model is built on bad data.
 - **ASOF JOIN** to match each exchange rate with the policy rate in force on that day, without copying the policy rate onto every date.
 - **Automatic retries**: both extractions run in parallel and are retried 3 times, 60 seconds apart, if the API fails.
+- **A schedule that still depends on my computer.** The flow is set for every weekday at 5 pm, but it only starts if my machine is on. Online, the dashboard itself collects the data again when it is more than 12 hours old. Next step: a scheduled run with GitHub Actions.
 
 ### What I learned
 

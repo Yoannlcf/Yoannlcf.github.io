@@ -1,10 +1,10 @@
 ---
 title: "Pipeline des taux de la BCE"
-summary: "Un pipeline de données complet qui collecte chaque jour les taux de change de l'euro et le taux directeur de la BCE, les contrôle, les transforme avec dbt et les publie dans un dashboard en ligne."
+summary: "Un pipeline de données complet qui collecte les taux de change quotidiens de l'euro et le taux directeur de la BCE, les contrôle, les transforme avec dbt et les publie dans un dashboard en ligne."
 status: done
 order: 1
 featured: true
-problem: "Les données de la Banque centrale européenne sont publiques mais brutes : une API par jeu de données, des formats différents, des jours sans cotation et aucune garantie de qualité. Je voulais un pipeline qui les récupère seul chaque jour ouvré, refuse les données douteuses avant de les transformer, et produise des tables propres et testées pour l'analyse : exactement ce qu'on attend d'un pipeline dans une banque."
+problem: "Les données de la Banque centrale européenne sont publiques mais brutes : une API par jeu de données, des formats différents, des jours sans cotation et aucune garantie de qualité. Je voulais un pipeline qui les récupère seul, refuse les données douteuses avant de les transformer, et produise des tables propres et testées pour l'analyse : exactement ce qu'on attend d'un pipeline dans une banque."
 stack: ["Python", "SQL", "DuckDB", "dbt", "Prefect", "Docker", "pytest", "GitHub Actions", "Streamlit"]
 architecture:
   - step: "Extraction"
@@ -19,7 +19,7 @@ architecture:
     tool: "Dashboard Streamlit"
 orchestration:
   step: "Orchestration"
-  tool: "Prefect (planifié, relances)"
+  tool: "Prefect (relances automatiques)"
 results:
   - value: "20"
     label: "contrôles automatiques sur les données (6 contrôles SQL et 14 tests dbt)"
@@ -41,6 +41,7 @@ coverAlt: "Le dashboard en ligne : taux de change de l'euro en base 100, volatil
 - **Les contrôles qualité avant dbt.** Dans le flow Prefect, les 6 contrôles SQL (doublons, valeurs nulles, taux négatifs, trous de plus de 5 jours, variations de plus de 5 %, fraîcheur) tournent avant la transformation. Si l'un échoue, le flow s'arrête : aucun modèle n'est construit sur des données fausses.
 - **ASOF JOIN** pour associer chaque taux de change au taux directeur en vigueur ce jour-là, sans avoir à recopier le taux directeur sur tous les jours.
 - **Relances automatiques** : les deux extractions tournent en parallèle et sont relancées 3 fois, à 60 secondes d'intervalle, si l'API ne répond pas.
+- **Une planification qui dépend encore de mon ordinateur.** Le flow est réglé pour chaque jour ouvré à 17 h, mais il ne se lance que si ma machine est allumée. En ligne, c'est le dashboard qui relance la collecte quand ses données ont plus de 12 heures. Prochaine étape : une exécution planifiée avec GitHub Actions.
 
 ### Ce que j'ai appris
 

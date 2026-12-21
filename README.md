@@ -18,7 +18,7 @@ Style « puce de silicium » : le site ressemble au plan d'une puce vu au micros
 - **Couleurs** : fond violet profond (silicium) et accent cuivre (les pistes du circuit), plus un liseré irisé comme seule touche vive. En mode clair, fond lilas très pâle et cuivre plus sombre pour rester lisible. Tout est réglé en haut de `src/styles/global.css`.
 - **Typo** : Archivo, auto-hébergée via `@fontsource-variable/archivo` (aucune requête vers Google Fonts). Son axe de largeur sert à élargir le nom et les titres.
 - **Élément signature** : le schéma d'architecture dessiné comme un circuit (`src/components/Architecture.astro`), généré à partir du champ `architecture` de chaque projet. Sur l'accueil, il montre le projet phare. Seule animation du site : le courant qui passe d'un bloc à l'autre au chargement (désactivée si le système demande moins d'animations).
-- **Page du projet BCE** : la console du vrai run Prefect et le graphique du taux de dépôt de la BCE (`src/components/RateChart.astro`), calculé au build.
+- **Page du projet BCE** : la console du vrai run Prefect et le graphique du taux de dépôt de la BCE (`src/components/RateChart.astro`), calculé au build. Ses valeurs sont écrites dans ce fichier : ajouter une ligne à chaque décision de la BCE, avec la date d'entrée en vigueur, puis mettre à jour la légende.
 
 ## 1. Lancer le site sur mon ordinateur
 
@@ -79,7 +79,7 @@ public/                     # fichiers copiés tels quels : favicon, image de pa
    summary: "Une phrase qui dit ce que fait le projet."
    status: wip            # done = terminé, wip = en cours
    order: 3               # position dans la liste
-   featured: false        # true = affiché sur l'accueil (2 projets maximum)
+   featured: false        # true = affiché sur l'accueil (3 projets maximum)
    problem: "Le problème métier, en 3 ou 4 phrases."
    stack: ["Python", "SQL"]
    architecture:          # les étapes du schéma, dans l'ordre

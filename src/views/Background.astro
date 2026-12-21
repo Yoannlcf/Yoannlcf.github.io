@@ -10,25 +10,43 @@ const t = useTranslations(lang);
 const other: Lang = lang === "fr" ? "en" : "fr";
 const fr = lang === "fr";
 
+// Expériences, de la plus récente à la plus ancienne
+const experience = fr
+  ? [
+      { date: "Févr.–mai 2025", title: "Stage de recherche en intelligence artificielle", place: "Université du Québec à Chicoutimi (Canada)", text: "Préparation de données de capteurs en Python (10\u00a0299\u00a0enregistrements, 561\u00a0variables), puis réseaux LSTM et CNN avec TensorFlow pour reconnaître 6\u00a0activités humaines." },
+      { date: "Avr.–juil. 2024", title: "Stage Data Engineer", place: "BNP Paribas CIB, Montreuil", text: "Refonte de procédures PL/SQL sur Oracle Database pour les traitements des données de production, et tableaux de bord Oracle APEX utilisés par l'équipe data. Travail en équipe Agile Scrum." },
+    ]
+  : [
+      { date: "Feb–May 2025", title: "Artificial intelligence research internship", place: "Université du Québec à Chicoutimi (Canada)", text: "Prepared sensor data in Python (10,299\u00a0records, 561\u00a0variables), then trained LSTM and CNN networks with TensorFlow to recognise 6\u00a0human activities." },
+      { date: "Apr–Jul 2024", title: "Data Engineer internship", place: "BNP Paribas CIB, Montreuil", text: "Reworked the PL/SQL procedures that process production data on Oracle Database, and built Oracle APEX dashboards used by the data team. Worked in an Agile Scrum team." },
+    ];
+
 // Formations, de la plus récente à la plus ancienne
 const education = fr
   ? [
       { date: "Janv.–mai 2027", title: "Semestre international", place: "Asia Pacific University, Kuala Lumpur (Malaisie)", text: "Mobilité de l'EFREI. Disponible pour des entretiens en visio." },
       { date: "Depuis sept. 2026", title: "Cycle ingénieur (ING1)", place: "EFREI Paris", text: "Filière Big Data & Machine Learning visée, en alternance à partir de septembre 2027." },
-      { date: "2024–2025", title: "Année d'échange en informatique", place: "Université du Québec à Chicoutimi (Canada)", text: "Dernière année de BUT effectuée en échange universitaire." },
+      { date: "2024–2025", title: "Bachelor en informatique", place: "Université du Québec à Chicoutimi (Canada)", text: "Double diplôme obtenu pendant la dernière année de BUT : machine learning, data mining, bases de données avancées." },
       { date: "2022–2025", title: "BUT Informatique", place: "IUT de Montreuil", text: "Programmation, bases de données, développement, projets en équipe." },
     ]
   : [
       { date: "Jan–May 2027", title: "International semester", place: "Asia Pacific University, Kuala Lumpur (Malaysia)", text: "EFREI exchange programme. Available for video interviews." },
       { date: "Since Sept 2026", title: "Engineering degree, 1st year", place: "EFREI Paris", text: "Aiming for the Big Data & Machine Learning track, as an apprentice from September 2027." },
-      { date: "2024–2025", title: "Computer science exchange year", place: "Université du Québec à Chicoutimi (Canada)", text: "Final year of my undergraduate degree, spent on a university exchange." },
+      { date: "2024–2025", title: "Bachelor's degree in computer science", place: "Université du Québec à Chicoutimi (Canada)", text: "Second degree earned during the final year of my BUT: machine learning, data mining, advanced databases." },
       { date: "2022–2025", title: "Undergraduate degree in computer science (BUT)", place: "IUT de Montreuil", text: "Programming, databases, software development, team projects." },
     ];
 
+// Certifications, de la plus récente à la plus ancienne
+const certifications = [
+  { date: fr ? "Oct. 2026" : "Oct 2026", title: "TOEIC Listening and Reading", place: "915/990" },
+  { date: fr ? "Mars 2026" : "Mar 2026", title: "Data Engineer", place: "DataCamp" },
+  { date: fr ? "Janv. 2026" : "Jan 2026", title: "Azure Data Fundamentals (DP-900)", place: "Microsoft" },
+];
+
 // Compétences regroupées par famille
 const skills = [
-  { group: fr ? "Langages" : "Languages", items: ["Python", "SQL"] },
-  { group: "Data", items: ["DuckDB", "dbt", "Prefect", "pandas", "Parquet", fr ? "Contrôles qualité" : "Data quality checks", "API REST"] },
+  { group: fr ? "Langages" : "Languages", items: ["Python", "SQL", "PL/SQL"] },
+  { group: "Data", items: ["DuckDB", "dbt", "Prefect", "pandas", "Parquet", fr ? "Contrôles qualité" : "Data quality checks", fr ? "API REST" : "REST APIs", "Oracle Database", "Oracle APEX"] },
   { group: fr ? "Outils" : "Tools", items: ["Git & GitHub", "GitHub Actions", "pytest", "Docker", "Docker Compose", "Streamlit", "LaTeX"] },
   { group: "Machine Learning", items: ["scikit-learn", "LightGBM", "SHAP", "MLflow", "FastAPI"] },
 ];
@@ -40,6 +58,22 @@ const skills = [
       <h1>{t("bg.title")}</h1>
     </header>
 
+    <section aria-labelledby="experience" data-reveal>
+      <h2 id="experience">{t("bg.experience")}</h2>
+      <ol class="timeline">
+        {
+          experience.map((e) => (
+            <li>
+              <p class="timeline-date">{e.date}</p>
+              <h3>{e.title}</h3>
+              <p class="timeline-place">{e.place}</p>
+              <p>{e.text}</p>
+            </li>
+          ))
+        }
+      </ol>
+    </section>
+
     <section aria-labelledby="education" data-reveal>
       <h2 id="education">{t("bg.education")}</h2>
       <ol class="timeline">
@@ -50,6 +84,21 @@ const skills = [
               <h3>{e.title}</h3>
               <p class="timeline-place">{e.place}</p>
               <p>{e.text}</p>
+            </li>
+          ))
+        }
+      </ol>
+    </section>
+
+    <section aria-labelledby="certifications" data-reveal>
+      <h2 id="certifications">{t("bg.certifications")}</h2>
+      <ol class="timeline">
+        {
+          certifications.map((c) => (
+            <li>
+              <p class="timeline-date">{c.date}</p>
+              <h3>{c.title}</h3>
+              <p class="timeline-place">{c.place}</p>
             </li>
           ))
         }

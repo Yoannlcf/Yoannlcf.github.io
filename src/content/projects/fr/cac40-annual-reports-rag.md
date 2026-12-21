@@ -4,7 +4,7 @@ summary: "Un système RAG qui répond en français aux questions sur les rapport
 status: done
 order: 3
 featured: true
-problem: "Un document d'enregistrement universel fait 500 à 900 pages, et un analyste n'y cherche souvent qu'un chiffre. Un système RAG retrouve d'abord les bons passages, puis demande à un modèle de langage de répondre uniquement à partir d'eux, en citant ses sources. Le construire n'est pas le plus dur : le plus dur est de prouver que ses réponses sont fiables. Le projet couvre les rapports 2025 de BNP Paribas, AXA, TotalEnergies, LVMH et Safran (3 209 pages) et inclut dès le départ un jeu d'évaluation de 29 questions, dont 3 pièges dont la réponse n'est pas dans les rapports."
+problem: "Un document d'enregistrement universel fait plusieurs centaines de pages (de 492 à 936 dans ce projet), et un analyste n'y cherche souvent qu'un chiffre. Un système RAG retrouve d'abord les bons passages, puis demande à un modèle de langage de répondre uniquement à partir d'eux, en citant ses sources. Le construire n'est pas le plus dur : le plus dur est de prouver que ses réponses sont fiables. Le projet couvre les rapports 2025 de BNP Paribas, AXA, TotalEnergies, LVMH et Safran (3 209 pages) et inclut dès le départ un jeu d'évaluation de 29 questions, dont 3 pièges dont la réponse n'est pas dans les rapports."
 stack: ["Python", "PyMuPDF", "DuckDB", "BM25", "sentence-transformers", "Cross-encoder", "Claude API", "Pydantic", "Streamlit", "pytest", "GitHub Actions", "Docker"]
 architecture:
   - step: "Ingestion"
@@ -30,12 +30,15 @@ links:
   code: "https://github.com/Yoannlcf/cac40-annual-reports-rag"
   demo: "https://cac40-rag-yoann.streamlit.app/"
   doc: "/docs/cac40-rag-documentation.pdf"
+cover: "../../../assets/cac40-rag-demo.png"
+coverAlt: "La démo : une question sur BNP Paribas, la réponse enregistrée pendant l'évaluation et les pages citées."
 ---
 
 ### Où en est le projet
 
 - **V1 terminée** : ingestion des PDF, découpage, recherche hybride, reranking, génération avec citations, évaluation chiffrée, application Streamlit, 52 tests dans la CI à chaque push, image Docker construite par la CI.
 - **Démo en ligne** sans clé API : elle montre les réponses enregistrées pendant l'évaluation et les scores question par question. Les questions en direct tournent en local ou dans Docker.
+- **Limite connue** : l'évaluation cherche dans le rapport de l'entreprise concernée, comme dans l'application quand on choisit une société. La recherche dans les cinq rapports à la fois fonctionne, mais je ne l'ai pas encore mesurée.
 
 ### Les choix techniques
 

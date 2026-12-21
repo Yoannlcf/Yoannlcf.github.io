@@ -11,7 +11,9 @@ interface Props {
 const { lang, link = true } = Astro.props;
 const fr = lang === "fr";
 
-// [date d'effet, taux en %]
+// [date d'effet, taux en %]. À compléter à chaque décision de la BCE, avec la date
+// d'entrée en vigueur (pas celle de l'annonce) :
+// https://www.ecb.europa.eu/stats/policy_and_exchange_rates/key_ecb_interest_rates/
 const decisions: [string, number][] = [
   ["2024-01-01", 4.0],
   ["2024-06-12", 3.75],
@@ -22,10 +24,11 @@ const decisions: [string, number][] = [
   ["2025-03-12", 2.5],
   ["2025-04-23", 2.25],
   ["2025-06-11", 2.0],
-  ["2026-06-10", 2.25],
+  ["2026-06-17", 2.25],
   ["2026-09-16", 2.5],
+  ["2026-12-23", 2.75],
 ];
-const end = "2026-12-01";
+const end = "2026-12-31";
 
 // Repère du dessin : 1000 × 300 unités, étiré en largeur pour remplir l'espace
 const W = 1000, H = 300;
@@ -49,7 +52,7 @@ const fmt = (r: number) => (fr ? r.toFixed(2).replace(".", ",") + " %" : r.toFix
 const notes = [
   { at: decisions[0], align: "start", text: fr ? `${fmt(4)} début 2024` : `${fmt(4)} in early 2024` },
   { at: decisions[8], align: "start", text: fr ? `${fmt(2)} en juin 2025, après huit baisses` : `${fmt(2)} in June 2025, after eight cuts` },
-  { at: decisions[10], align: "end", text: fr ? `${fmt(2.5)} depuis septembre 2026` : `${fmt(2.5)} since September 2026` },
+  { at: decisions[11], align: "end", text: fr ? `${fmt(2.75)} au 23 décembre 2026` : `${fmt(2.75)} on 23 December 2026` },
 ];
 const years = ["2024", "2025", "2026"];
 ---
@@ -85,8 +88,8 @@ const years = ["2024", "2025", "2026"];
   </div>
   <figcaption>
     {fr
-      ? "Taux de dépôt de la Banque centrale européenne, collecté chaque jour ouvré par mon pipeline : 4 % début 2024, huit baisses jusqu'à 2 % en juin 2025, puis deux hausses jusqu'à 2,50 % en septembre 2026."
-      : "European Central Bank deposit rate, collected every working day by my pipeline: 4% in early 2024, eight cuts down to 2% in June 2025, then two hikes up to 2.50% in September 2026."}
+      ? "Taux de dépôt de la Banque centrale européenne, l'une des deux données que collecte le pipeline : 4 % début 2024, huit baisses jusqu'à 2 % en juin 2025, puis trois hausses en 2026, la dernière à 2,75 % au 23 décembre."
+      : "European Central Bank deposit rate, one of the two datasets the pipeline collects: 4% in early 2024, eight cuts down to 2% in June 2025, then three hikes in 2026, the latest to 2.75% on 23 December."}
     {link && " "}
     {link && <a href={projectPath(lang, "ecb-rates-pipeline")}>{fr ? "Voir comment le pipeline est construit" : "See how the pipeline is built"}</a>}
   </figcaption>

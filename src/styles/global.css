@@ -908,6 +908,42 @@ main:focus {
   overflow-wrap: anywhere;
 }
 
+/* Quand la puce est étroite mais garde ses trois colonnes, on resserre les
+   blocs : sinon « Transformation » est coupé ou dépasse du sien */
+.die-core {
+  container-type: inline-size;
+}
+
+@media (min-width: 561px) {
+  @container (max-width: 35rem) {
+    .architecture {
+      --gap: 1.75rem;
+    }
+
+    .arch-step {
+      padding-inline: 0.7rem;
+    }
+
+    .arch-name {
+      font-size: 1rem;
+    }
+  }
+
+  @container (max-width: 31rem) {
+    .architecture {
+      --gap: 1.25rem;
+    }
+
+    .arch-step {
+      padding-inline: 0.5rem;
+    }
+
+    .arch-name {
+      font-size: 0.875rem;
+    }
+  }
+}
+
 /* Le circuit se trace : chaque bloc s'allume quand le courant l'atteint,
    puis la piste se dessine vers le bloc suivant et le via apparaît au
    passage. Une étape toutes les --pitch secondes. */
@@ -1328,6 +1364,14 @@ main:focus {
 .cta .form-status,
 .form-status {
   max-width: none;
+  margin: 0;
+  font-size: var(--step--1);
+  color: var(--muted);
+}
+
+.cta .form-privacy,
+.form-privacy {
+  max-width: var(--measure);
   margin: 0;
   font-size: var(--step--1);
   color: var(--muted);

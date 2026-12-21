@@ -21,6 +21,8 @@ const other: Lang = lang === "fr" ? "en" : "fr";
 const slug = slugOf(project.id);
 const { title, summary, status, problem, stack, architecture, orchestration, results, links, cover, coverAlt } = project.data;
 const { Content } = await render(project);
+// Les démos gratuites dorment : Streamlit affiche un bouton à cliquer, Render non
+const demoNote = links.demo?.includes(".streamlit.app") ? t("project.demoNoteStreamlit") : t("project.demoNote");
 const altHref = hasTranslation ? projectPath(other, slug) : routes.projects[other];
 
 // Projet suivant (le premier après le dernier), pour ne pas finir en impasse
@@ -45,7 +47,7 @@ const next = nextProject && { title: nextProject.data.title, href: projectPath(l
         <a class:list={["btn", { "btn-primary": !links.demo }]} href={links.code}>{t("project.code")}</a>
         {links.doc && <a class="btn" href={links.doc}>{t("project.doc")}</a>}
       </div>
-      {links.demo && <p class="demo-note">{t("project.demoNote")}</p>}
+      {links.demo && <p class="demo-note">{demoNote}</p>}
     </header>
 
     <section aria-labelledby="results" data-reveal>

@@ -21,7 +21,7 @@ interface Props {
 const { lang, title, description, altHref, ogType = "website", image = "/og-image.png", noindex = false } = Astro.props;
 const t = useTranslations(lang);
 
-const fullTitle = title ? `${title} · ${SITE.name}` : `${SITE.name} · Data Engineer`;
+const fullTitle = title ? `${title} · ${SITE.name}` : `${SITE.name} · ${t("home.title")}`;
 const desc = description ?? t("site.description");
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const altUrl = new URL(altHref, Astro.site);
