@@ -1356,6 +1356,25 @@ main:focus {
   margin-bottom: 1.25rem;
 }
 
+/* ---------- Page CV ---------- */
+.narrow > .cv-preview {
+  display: block;
+  width: 100%;
+  max-width: 52rem;
+  height: min(78rem, 140vw);
+  max-height: 90vh;
+  margin-top: 2rem;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+  background: var(--raised);
+}
+
+@media (max-width: 700px) {
+  .narrow > .cv-preview {
+    display: none;
+  }
+}
+
 .demo-note {
   margin-top: 0.75rem;
   font-size: var(--step--1);

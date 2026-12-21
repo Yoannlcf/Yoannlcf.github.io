@@ -7,7 +7,7 @@ export const SITE = {
   github: "https://github.com/Yoannlcf",
   githubUser: "Yoannlcf",
   // Passe à true quand public/cv/cv-yoann-lehong-cheffson.pdf existe
-  cvAvailable: false,
+  cvAvailable: true,
   cvPath: "/cv/cv-yoann-lehong-cheffson.pdf",
   // Clé Web3Forms (reçue par mail sur https://web3forms.com) : les messages du
   // formulaire de contact arrivent sur l'adresse liée à cette clé. Elle est

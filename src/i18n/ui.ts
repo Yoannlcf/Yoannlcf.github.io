@@ -96,6 +96,11 @@ export const ui = {
 
     "cv.title": "CV",
     "cv.download": "Télécharger le CV (PDF)",
+    "cv.intro":
+      "Mon CV en une page : alternance Data Engineer de 24 mois à partir de septembre 2027, stage chez BNP Paribas CIB, stage de recherche en IA à l'UQAC et trois projets data publics.",
+    "cv.open": "Ouvrir dans un nouvel onglet",
+    "cv.preview": "Aperçu du CV",
+    "cv.fallback": "Votre navigateur n'affiche pas le PDF ici.",
     "cv.soon":
       "La version PDF de mon CV arrive bientôt. En attendant, mon profil LinkedIn et cette page Parcours résument mon profil.",
 
@@ -193,6 +198,11 @@ export const ui = {
 
     "cv.title": "Resume",
     "cv.download": "Download resume (PDF)",
+    "cv.intro":
+      "My one-page resume (in French): 24-month Data Engineer apprenticeship from September 2027, internship at BNP Paribas CIB, AI research internship at UQAC and three public data projects.",
+    "cv.open": "Open in a new tab",
+    "cv.preview": "Resume preview",
+    "cv.fallback": "Your browser cannot display the PDF here.",
     "cv.soon":
       "The PDF version of my resume is coming soon. In the meantime, my LinkedIn profile and the Background page sum up my profile.",
 

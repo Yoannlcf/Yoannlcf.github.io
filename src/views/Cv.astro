@@ -18,9 +18,23 @@ const other: Lang = lang === "fr" ? "en" : "fr";
     </header>
     {
       SITE.cvAvailable ? (
-        <a class="btn btn-primary" href={SITE.cvPath} download>
-          {t("cv.download")}
-        </a>
+        <>
+          <p class="lead">{t("cv.intro")}</p>
+          <div class="actions">
+            <a class="btn btn-primary" href={SITE.cvPath} download>
+              {t("cv.download")}
+            </a>
+            <a class="btn" href={SITE.cvPath} target="_blank" rel="noopener">
+              {t("cv.open")}
+            </a>
+          </div>
+          {/* Aperçu intégré sur grand écran ; sur mobile, les boutons suffisent */}
+          <object class="cv-preview" data={`${SITE.cvPath}#view=FitH&toolbar=0`} type="application/pdf" aria-label={t("cv.preview")}>
+            <p>
+              {t("cv.fallback")} <a href={SITE.cvPath}>{t("cv.open")}</a>
+            </p>
+          </object>
+        </>
       ) : (
         <>
           <p class="lead">{t("cv.soon")}</p>
