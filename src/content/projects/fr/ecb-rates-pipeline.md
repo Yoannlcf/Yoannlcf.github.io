@@ -1,6 +1,6 @@
 ---
 title: "Pipeline des taux de la BCE"
-summary: "Un pipeline de données complet qui collecte les taux de change quotidiens de l'euro et le taux directeur de la BCE, les contrôle, les transforme avec dbt et les publie dans un dashboard en ligne."
+summary: "Un pipeline de données complet qui collecte chaque jour ouvré les taux de change de l'euro et les trois taux directeurs de la BCE, les contrôle, les transforme avec dbt et les publie dans un dashboard en ligne."
 status: done
 order: 1
 featured: true
@@ -12,18 +12,18 @@ architecture:
   - step: "Chargement"
     tool: "DuckDB"
   - step: "Contrôle qualité"
-    tool: "6 contrôles SQL"
+    tool: "8 contrôles SQL"
   - step: "Transformation"
     tool: "dbt (staging → marts)"
   - step: "Restitution"
     tool: "Dashboard Streamlit"
 orchestration:
   step: "Orchestration"
-  tool: "Prefect (relances automatiques)"
+  tool: "Prefect, lancé chaque jour ouvré par GitHub Actions"
 results:
-  - value: "20"
-    label: "contrôles automatiques sur les données (6 contrôles SQL et 14 tests dbt)"
-  - value: "16"
+  - value: "26"
+    label: "contrôles automatiques sur les données (8 contrôles SQL et 18 tests dbt)"
+  - value: "39"
     label: "tests pytest lancés par la CI GitHub Actions à chaque push"
   - value: "−3,34 %"
     label: "plus forte variation journalière détectée : le yen le 5 août 2024 (débouclage du carry trade)"
@@ -32,20 +32,20 @@ links:
   demo: "https://ecb-rates-yoann.streamlit.app/"
   doc: "/docs/ecb-pipeline-documentation.pdf"
 cover: "../../../assets/ecb-dashboard.png"
-coverAlt: "Le dashboard en ligne : taux de change de l'euro en base 100, volatilité et taux de dépôt de la BCE."
+coverAlt: "Le dashboard en ligne : derniers taux de change de l'euro et leur évolution en base 100 depuis janvier 2024."
 ---
 
 ### Les choix techniques
 
 - **DuckDB** plutôt qu'un serveur de base de données : une base analytique dans un simple fichier, rapide sur des séries temporelles et gratuite à héberger.
-- **Les contrôles qualité avant dbt.** Dans le flow Prefect, les 6 contrôles SQL (doublons, valeurs nulles, taux négatifs, trous de plus de 5 jours, variations de plus de 5 %, fraîcheur) tournent avant la transformation. Si l'un échoue, le flow s'arrête : aucun modèle n'est construit sur des données fausses.
-- **ASOF JOIN** pour associer chaque taux de change au taux directeur en vigueur ce jour-là, sans avoir à recopier le taux directeur sur tous les jours.
+- **Les contrôles qualité avant dbt.** Les 8 contrôles SQL (doublons, valeurs nulles, taux négatifs, trous de plus de 5 jours, variations de plus de 5 %, fraîcheur, ordre des taux directeurs) tournent avant la transformation. Si l'un échoue, le pipeline s'arrête : aucun modèle n'est construit sur des données fausses.
+- **ASOF JOIN** pour associer chaque taux de change aux taux directeurs en vigueur ce jour-là, sans avoir à les recopier sur tous les jours.
 - **Relances automatiques** : les deux extractions tournent en parallèle et sont relancées 3 fois, à 60 secondes d'intervalle, si l'API ne répond pas.
-- **Une planification qui dépend encore de mon ordinateur.** Le flow est réglé pour chaque jour ouvré à 17 h, mais il ne se lance que si ma machine est allumée. En ligne, c'est le dashboard qui relance la collecte quand ses données ont plus de 12 heures. Prochaine étape : une exécution planifiée avec GitHub Actions.
+- **Une exécution quotidienne sans mon ordinateur.** Chaque jour ouvré, après la publication de la BCE, GitHub Actions lance le flow sur une machine neuve, puis publie la base que lit le dashboard. Si une étape échoue, rien n'est publié : le dashboard garde la dernière bonne version.
 
 ### Ce que j'ai appris
 
 - **Un test doit pouvoir échouer.** Chaque contrôle qualité est testé deux fois : il doit passer sur des données propres et échouer sur une ligne volontairement cassée. C'est ce qui prouve qu'il sert à quelque chose.
 - **Toujours tester les dépendances dans un environnement neuf.** Ajouter dbt a créé un conflit de versions avec mon `requirements.txt`, invisible sur ma machine mais bloquant ailleurs.
 - **Un taux directeur seul n'explique pas un taux de change.** La BCE a baissé ses taux huit fois entre juin 2024 et juin 2025, et pourtant l'euro a monté face au dollar. Ce qui compte, c'est l'écart avec les taux américains : c'est la prochaine piste du projet.
-- **Documenter, c'est aussi livrer.** Le projet a une documentation technique de 19 pages en LaTeX, avec un schéma d'architecture.
+- **Documenter, c'est aussi livrer.** Le projet a une documentation technique de 20 pages en LaTeX, avec un schéma d'architecture.

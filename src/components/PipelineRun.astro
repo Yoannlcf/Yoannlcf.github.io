@@ -15,8 +15,8 @@ const tasks = [
   { name: "extract_exchange_rates", detail: fr ? "API BCE, jeu EXR" : "ECB API, EXR dataset" },
   { name: "extract_interest_rates", detail: fr ? "API BCE, jeu FM" : "ECB API, FM dataset" },
   { name: "load_to_duckdb", detail: "raw_exchange_rates, raw_interest_rates" },
-  { name: "check_raw_data", detail: fr ? "6/6 contrôles PASS" : "6/6 checks PASS" },
-  { name: "dbt_build", detail: "PASS=18 (4 models, 14 tests)" },
+  { name: "check_raw_data", detail: fr ? "8/8 contrôles PASS" : "8/8 checks PASS" },
+  { name: "dbt_build", detail: "PASS=23 (5 models, 18 tests)" },
 ];
 ---
 
@@ -39,12 +39,12 @@ const tasks = [
       }
     </ol>
     <p class="console-line console-ok">
-      Flow run <strong>Completed</strong> in 29 s.
+      Flow run <strong>Completed</strong>. {fr ? "1 min 41 s sur GitHub Actions, installation comprise." : "1 min 41 s on GitHub Actions, setup included."}
     </p>
   </div>
   <figcaption class="sr-only">
     {fr
-      ? "Les deux extractions, le chargement, le contrôle qualité et le build dbt réussissent, en 29 secondes."
-      : "Both extractions, the load, the quality gate and the dbt build succeed, in 29 seconds."}
+      ? "Les deux extractions, le chargement, le contrôle qualité et le build dbt réussissent, en 1 minute 41 secondes sur GitHub Actions, installation comprise."
+      : "Both extractions, the load, the quality gate and the dbt build succeed, in 1 minute 41 seconds on GitHub Actions, setup included."}
   </figcaption>
 </figure>
